@@ -27,22 +27,26 @@ silently converted into book events, executed as code or called passing
 network-target integration. A future network target needs an independent
 predicate and adapter qualification using the exact owner version.
 
-## CMP-04, owned by Point-in-Time Reference Lab
+## CMP-04, owned by Point-in-Time Reference Lab — local update 26 November
 
-The inspected owner P0 record describes a draft evaluation recipe/manifest
-extension and explicitly says no implemented/published manifest schema
-version is present. An existing release-source inventory is not a dataset
-evaluation recipe with cutoff/revision, input/code/config/output bindings.
-The G4 `failure-artifact/1` envelope is not relabelled a CMP-04 implementation.
+The original 23 November inspection found a draft without an implemented
+evaluation-manifest version. That absence is superseded for this local consumer
+lane by G1's TimeLeak 1.1.0 handoff and valid/invalid fixtures. The original
+historical phase reports remain unchanged. An existing release-source inventory
+alone still does not establish an evaluation recipe; the G4 `failure-artifact/1`
+envelope is not relabelled a G1 contract.
 
-The P3 owner-consumption gate remains **BLOCKED** until an owner-published,
-versioned evaluation manifest and valid/invalid fixtures can be pinned and
-checked. The minimum is an explicit recipe, source/license statement, schema,
+The CMP-04 portion is now **locally consumed in G4's evidence/replay code**:
+the owner-issued recipe and manifest schema hashes, full recipe/data/code/config/
+cutoff/output closure and exact trace/predicate linkage are checked before replay.
+[Consumer checks and commands](CMP04-CONSUMER.md) document all five required cases.
+This is a local owner-issued handoff, not a public G1 release or whole-P3 pass.
+The required fields remain an explicit recipe, source/license statement, schema,
 revision/cutoff and publication/observation distinction; input/code/config
 digests; environment/seed/tolerance and mismatch/incomplete-artifact handling.
-No live G1 service is required. Native source fields and unknowns must survive
-consumer round-trip checks. This blocks phase completion, not the independently
-verified book-runner replay or predicate-preserving minimizer.
+No live G1 service is required. Native source fields and unknowns survive
+the binding. CMP-01/03 network-adapter qualification remains incomplete; neither
+the synthetic OLS payload nor the book trace is passed off as a network scenario.
 
 ## Full complement phase gates retained
 

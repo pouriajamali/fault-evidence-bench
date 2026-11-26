@@ -8,6 +8,7 @@ from faultbench.evidence import make_record, replay_record, write_record
 from faultbench.experiment import compare, controls, verify_run
 from faultbench.minimize import catalog_directory, minimize
 from faultbench.target import VARIANTS
+from faultbench.cmp04 import CMP04Error
 
 
 def main():
@@ -18,6 +19,10 @@ def main():
     c.add_argument("--out", type=Path, required=True, help="new directory; existing path is refused")
     r = sub.add_parser("replay", help="validate and replay one sealed artifact")
     r.add_argument("artifact", type=Path)
+    r.add_argument("--cmp04-run", type=Path, help="required producer manifest/result pair for a CMP-04-bound artifact")
+    b = sub.add_parser("bind-cmp04", help="bind the pinned TimeLeak recipe to one existing G4 artifact without replay")
+    b.add_argument("artifact", type=Path)
+    b.add_argument("--out", type=Path, required=True, help="new bound artifact file")
     v = sub.add_parser("verify-run", help="freshly replay every original and seeded result in a comparison")
     v.add_argument("directory", type=Path)
     m = sub.add_parser("minimize", help="preserve one exact failure predicate while deleting records")
@@ -39,7 +44,13 @@ def main():
     if args.command == "compare":
         result = compare(args.out)
     elif args.command == "replay":
-        result = replay_record(json.loads(args.artifact.read_text(encoding="utf-8")))
+        result = replay_record(json.loads(args.artifact.read_text(encoding="utf-8")), cmp04_run=args.cmp04_run)
+    elif args.command == "bind-cmp04":
+        from faultbench.cmp04 import bind_record
+        bound = bind_record(json.loads(args.artifact.read_text(encoding="utf-8")))
+        write_record(args.out, bound)
+        result = {"status": "BOUND_NOT_REPLAYED", "artifact_sha256": bound["artifact_sha256"],
+                  "cmp04": bound["cmp04"]}
     elif args.command == "minimize":
         child = minimize(json.loads(args.artifact.read_text(encoding="utf-8")), args.predicate)
         write_record(args.out, child)
@@ -56,6 +67,9 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
+    except CMP04Error as exc:
+        print(json.dumps({"status": "BLOCKED", "reason": exc.code, "downstreamStarted": False}))
+        sys.exit(1)
     except (ValueError, OSError, KeyError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(2)

@@ -89,9 +89,11 @@ or proof of identical root cause. Budget exhaustion is reported explicitly.
 [A recorded 3-to-2-record witness](evidence/P3-minimized.json) replays against
 the same seeded variant; the parent is in the P2 raw evidence archive.
 
-The minimizer/deduplication core is tested. **The full P3 phase is blocked on
-owner-controlled complement consumption**, especially the unpublished CMP-04
-evaluation-manifest version/fixtures. [Read the exact boundaries and retained
+The minimizer/deduplication core is tested. The 26 November local consumer lane
+now accepts G1's pinned TimeLeak 1.1.0 CMP-04 recipe/manifest in the real G4 replay
+path; [run it and inspect its positive/negative boundaries](docs/CMP04-CONSUMER.md).
+**The full P3 phase remains incomplete** because CMP-01/03 network-target
+qualification is separate. [Read the exact boundaries and retained
 phase gates](docs/COMPLEMENT-READINESS.md). P4/P5/P6 remain subsequent work;
 this source preview is not described as a completed AI benchmark or release.
 

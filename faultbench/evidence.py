@@ -92,15 +92,22 @@ def validate_record(record):
     return record
 
 
-def replay_record(record):
+def replay_record(record, cmp04_run=None):
     validate_record(record)
+    evaluation = None
+    if "cmp04" in record or cmp04_run is not None:
+        from .cmp04 import require_match
+        evaluation = require_match(record, cmp04_run)
     if record["outcome"] not in ("ORACLE_MISMATCH", "NO_ORACLE_MISMATCH"):
         return {"status": "NOT_A_REPLAYABLE_RESULT", "replayable_failure": False,
                 "artifact_sha256": record["artifact_sha256"]}
     current = make_record(record["trace"], record["target"]["variant"], record["metadata"])
     same = all(current.get(key) == record.get(key)
                for key in ("rows", "violations", "failure_identities", "input_sha256", "outcome"))
-    return {"status": "REPRODUCED" if same else "MISMATCH",
+    result = {"status": "REPRODUCED" if same else "MISMATCH",
             "replayable_failure": same and record["outcome"] == "ORACLE_MISMATCH",
             "artifact_sha256": record["artifact_sha256"],
             "runner_elapsed_ns": current["runner_elapsed_ns"]}
+    if evaluation is not None:
+        result["cmp04"] = evaluation
+    return result
