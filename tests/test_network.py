@@ -129,3 +129,12 @@ class NetworkAcceptance(unittest.TestCase):
         record.pop("artifact_sha256"); record["artifact_sha256"] = digest(canonical(record))
         with self.assertRaisesRegex(ValueError, "output digest drift"):
             replay_record(record)
+
+    def test_minimization_checks_last_native_observation_and_retains_seed(self):
+        parent = make_network_record(self.cases["cctp-complete"]["input"], "assume-finality", {"seed": 43})
+        child = minimize(parent, "attestation-not-signature-verification", max_attempts=8)
+        self.assertEqual([], child["trace"]["observations"])
+        self.assertEqual(43, child["metadata"]["seed"])
+        self.assertEqual(parent["metadata"], child["metadata"]["originMetadata"])
+        self.assertEqual("ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION", child["metadata"]["minimization"]["status"])
+        self.assertTrue(replay_record(child)["replayable_failure"])

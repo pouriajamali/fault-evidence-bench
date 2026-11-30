@@ -1,0 +1,32 @@
+{
+  "apiVersion": "2.0",
+  "profile": "circle-iris-cctp-v2-observation-v1",
+  "version": "1.0",
+  "trust": {
+    "authority": "circle-iris-report",
+    "sourceDomain": 0,
+    "destinationDomain": 6,
+    "requiredFinality": 2000,
+    "cctpVersion": 2
+  },
+  "query": {
+    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "eventNonce": "7"
+  },
+  "observations": [
+    {
+      "id": "iris",
+      "endpoint": "iris-synthetic",
+      "startedAt": "2026-11-30T12:00:00Z",
+      "observedAt": "2026-11-30T12:00:00Z",
+      "request": {
+        "method": "GET",
+        "path": "/v2/messages/0",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "httpStatus": 200,
+      "transport": "response",
+      "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "example": "rpc",
+    "predicate": "rpc-reorg-preserved",
+    "expected": "REPRODUCED",
+    "actual": {
+      "status": "REPRODUCED",
+      "replayable_failure": true,
+      "artifact_sha256": "8dcef7c076e1c66e0ec215b33b5bb9f0923c304bdc80386ac7e7f8692a865c58",
+      "process_limits": {
+        "schema": "g4-owned-windows-job/1",
+        "timeoutSeconds": 10,
+        "memoryBytes": 805306368,
+        "processLimit": 8,
+        "cpuAffinityCount": 2,
+        "cpuAffinityMask": 3,
+        "killOnClose": true,
+        "kernelCapsReadBack": true,
+        "assignedWhileSuspended": true,
+        "terminalActiveProcesses": 0,
+        "totalOwnedProcesses": 2,
+        "peakJobMemoryBytes": 26488832,
+        "terminationReason": null
+      }
+    },
+    "lineage": {
+      "parent_artifact_sha256": "66ddf45df4009413b1c42d44b66fca83af88fb4499a9ec8fe545db03191397f2",
+      "parent_input_sha256": "0f0d4fb3880100f1115af3c0136a7c29f05a3cc4e44fa5c755ec0a8cc94b8281",
+      "selected_failure_identity": "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7:native-observation-claims/1:rpc-reorg-preserved"
+    },
+    "minimization": {
+      "algorithm": "greedy-native-observation-delete/1",
+      "status": "ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION",
+      "before_records": 3,
+      "after_records": 2,
+      "attempts": 3,
+      "attempt_budget": 24,
+      "wall_ns": 1948362200,
+      "equivalence": "Exact target/predicate identity; not globally shortest or same root cause"
+    }
+  },
+  {
+    "example": "cctp",
+    "predicate": "attestation-not-signature-verification",
+    "expected": "REPRODUCED",
+    "actual": {
+      "status": "REPRODUCED",
+      "replayable_failure": true,
+      "artifact_sha256": "79093fe7370faab48e808dd0990a1169fb4bb77a2247281c791e4e3a5a6670cf",
+      "process_limits": {
+        "schema": "g4-owned-windows-job/1",
+        "timeoutSeconds": 10,
+        "memoryBytes": 805306368,
+        "processLimit": 8,
+        "cpuAffinityCount": 2,
+        "cpuAffinityMask": 3,
+        "killOnClose": true,
+        "kernelCapsReadBack": true,
+        "assignedWhileSuspended": true,
+        "terminalActiveProcesses": 0,
+        "totalOwnedProcesses": 2,
+        "peakJobMemoryBytes": 26542080,
+        "terminationReason": null
+      }
+    },
+    "lineage": {
+      "parent_artifact_sha256": "3a4a8b8b995c466a3ca60b766f1c72af6ad24dcb6cbfc0d8d2adbf62ef3bcdc4",
+      "parent_input_sha256": "1ae41249acc9eb23c9d9d9426c6ca9592efabee8a9c6a78d01f823b699cf0651",
+      "selected_failure_identity": "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124:native-observation-claims/1:attestation-not-signature-verification"
+    },
+    "minimization": {
+      "algorithm": "greedy-native-observation-delete/1",
+      "status": "ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION",
+      "before_records": 1,
+      "after_records": 0,
+      "attempts": 1,
+      "attempt_budget": 24,
+      "wall_ns": 710913100,
+      "equivalence": "Exact target/predicate identity; not globally shortest or same root cause"
+    }
+  },
+  {
+    "example": "lifi",
+    "predicate": "payment-not-service-success",
+    "expected": "REPRODUCED",
+    "actual": {
+      "status": "REPRODUCED",
+      "replayable_failure": true,
+      "artifact_sha256": "f73859792bb9eafeb9d2a0c3514327f76cb251b83b807bf78217d4dacb437970",
+      "process_limits": {
+        "schema": "g4-owned-windows-job/1",
+        "timeoutSeconds": 10,
+        "memoryBytes": 805306368,
+        "processLimit": 8,
+        "cpuAffinityCount": 2,
+        "cpuAffinityMask": 3,
+        "killOnClose": true,
+        "kernelCapsReadBack": true,
+        "assignedWhileSuspended": true,
+        "terminalActiveProcesses": 0,
+        "totalOwnedProcesses": 3,
+        "peakJobMemoryBytes": 34058240,
+        "terminationReason": null
+      }
+    },
+    "lineage": {
+      "parent_artifact_sha256": "7cb6a7d78b919bb59de626fa6b8b274c97572cfa38f4961de952b92d3923457b",
+      "parent_input_sha256": "6c44df956e8888c86aeb1b4303d638609636915198e025936f28b5b9c5f40f06",
+      "selected_failure_identity": "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538:native-observation-claims/1:payment-not-service-success"
+    },
+    "minimization": {
+      "algorithm": "greedy-native-observation-delete/1",
+      "status": "ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION",
+      "before_records": 2,
+      "after_records": 1,
+      "attempts": 2,
+      "attempt_budget": 24,
+      "wall_ns": 1862726500,
+      "equivalence": "Exact target/predicate identity; not globally shortest or same root cause"
+    }
+  }
+]

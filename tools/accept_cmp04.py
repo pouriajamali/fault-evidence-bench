@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Pouria Jamali
+# SPDX-License-Identifier: MIT
 """Run G4-owned CMP-04 acceptance, recording actual downstream call counts.
 
 No network/CI/publication. The mocked symbol is a counting spy that delegates
@@ -27,6 +29,21 @@ CASES = {
 }
 
 
+def source_identity():
+    manifest = ROOT / "SOURCE-MANIFEST.json"
+    if manifest.is_file():
+        source = json.loads(manifest.read_bytes())
+        for item in source["files"]:
+            path = (ROOT / item["path"]).resolve()
+            if not path.is_relative_to(ROOT) or hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
+                raise ValueError("source package member mismatch")
+        return "ARCHIVE_NO_GIT", source["sourceCommit"]
+    actual = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], cwd=ROOT, text=True).strip()
+    if Path(actual).resolve() != ROOT: raise ValueError("source Git root mismatch")
+    return (subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip(),
+            subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="new result directory")
@@ -54,10 +71,10 @@ def main():
                                 "result": result})
     source_files = ["faultbench/cmp04.py", "faultbench/evidence.py", "bench.py", "tests/test_cmp04.py",
                     "tools/accept_cmp04.py", "vendor/timeleak-offline-1.1.0.zip"]
+    branch, commit = source_identity()
     receipt = {"schema": "g4.cmp04-consumer-acceptance/v1", "status": "PASSED",
                "extensionVersion": "1.1.0", "archiveSha256": ARCHIVE_SHA256,
-               "branch": subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip(),
-               "baseOrCurrentCommit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+               "branch": branch, "baseOrCurrentCommit": commit,
                "sourceSha256": {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in source_files},
                "boundArtifactSha256": bound["artifact_sha256"], "cases": results,
                "counts": {"cases": 5, "positiveActualBookRuns": 1, "negativePreReplayBlocks": 4},

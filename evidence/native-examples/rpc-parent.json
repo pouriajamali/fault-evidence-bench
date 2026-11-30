@@ -1,0 +1,265 @@
+{
+  "schema": "fault-evidence/network-artifact/1",
+  "adapter_version": "0.2.0",
+  "trace": {
+    "apiVersion": "2.0",
+    "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+    "version": "1.0",
+    "network": "ethereum-mainnet/1",
+    "sdk": "python-stdlib-jsonrpc/1",
+    "policy": {
+      "maxObservationAgeSeconds": 60,
+      "maxBlockAgeSeconds": 120,
+      "lagBlocks": 3,
+      "maxCompareSkewSeconds": 10
+    },
+    "evaluationAt": "2026-11-30T12:00:00Z",
+    "observations": [
+      {
+        "id": "chain-a",
+        "endpoint": "a",
+        "startedAt": "2026-11-30T12:00:00Z",
+        "observedAt": "2026-11-30T12:00:00Z",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_chainId",
+          "params": []
+        },
+        "httpStatus": 200,
+        "transport": "response",
+        "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+      },
+      {
+        "id": "old",
+        "endpoint": "a",
+        "startedAt": "2026-11-30T12:00:00Z",
+        "observedAt": "2026-11-30T12:00:00Z",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "latest",
+            false
+          ]
+        },
+        "httpStatus": 200,
+        "transport": "response",
+        "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+      },
+      {
+        "id": "new",
+        "endpoint": "a",
+        "startedAt": "2026-11-30T12:00:00Z",
+        "observedAt": "2026-11-30T12:00:00Z",
+        "request": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "latest",
+            false
+          ]
+        },
+        "httpStatus": 200,
+        "transport": "response",
+        "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+      }
+    ]
+  },
+  "proposal_sha256": "0f0d4fb3880100f1115af3c0136a7c29f05a3cc4e44fa5c755ec0a8cc94b8281",
+  "input_sha256": "0f0d4fb3880100f1115af3c0136a7c29f05a3cc4e44fa5c755ec0a8cc94b8281",
+  "target": {
+    "repository": "https://github.com/pouriajamali/settlement-trace-explorer",
+    "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd",
+    "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+    "variant": "erase-uncertainty",
+    "seeded_fault": true,
+    "source_sha256": "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7"
+  },
+  "oracle": {
+    "version": "native-observation-claims/1",
+    "source_sha256": "b748453b282a82c61afc32932199f34acc7671d22a27b4c54d0a94f44abf4868"
+  },
+  "config": {
+    "contractManifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60",
+    "profileVersion": "1.0",
+    "timeoutSeconds": 10,
+    "memoryMB": 768,
+    "processLimit": 8,
+    "scope": "read-only projections"
+  },
+  "metadata": {
+    "seed": 17,
+    "origin": "public independent example"
+  },
+  "violations": [
+    {
+      "predicate": "rpc-reorg-preserved",
+      "expected": "sameHeightHashChanged",
+      "actual": "none"
+    }
+  ],
+  "rows": {
+    "apiVersion": "2.0",
+    "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+    "version": "1.0",
+    "traceDigest": "0f0d4fb3880100f1115af3c0136a7c29f05a3cc4e44fa5c755ec0a8cc94b8281",
+    "duplicates": 0,
+    "observations": [
+      {
+        "evidenceId": "chain-a",
+        "endpoint": "a",
+        "method": "eth_chainId",
+        "tag": null,
+        "status": "observed",
+        "observedAt": "2026-11-30T12:00:00Z",
+        "latencySeconds": 0.0,
+        "observationAgeSeconds": 0.0,
+        "blockAgeSeconds": null,
+        "height": null,
+        "blockHash": null,
+        "commitment": "unknown",
+        "freshness": "unknown",
+        "expiry": "unknown",
+        "reorg": "unassessed",
+        "chainBinding": "mainnet",
+        "nativeSha256": "1b4c9948350921489f387c8ac3eddf70c737d393b182e71eba1ff4c83a96dc9e"
+      },
+      {
+        "evidenceId": "old",
+        "endpoint": "a",
+        "method": "eth_getBlockByNumber",
+        "tag": "latest",
+        "status": "observed",
+        "observedAt": "2026-11-30T12:00:00Z",
+        "latencySeconds": 0.0,
+        "observationAgeSeconds": 0.0,
+        "blockAgeSeconds": 0.0,
+        "height": 100,
+        "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "commitment": "providerReported:latest",
+        "freshness": "current",
+        "expiry": "withinPolicy",
+        "reorg": "none",
+        "chainBinding": "mainnet",
+        "nativeSha256": "fd059aebc1a7b486e8e175836440ecb42608e30054381f49102471173475f4ea"
+      },
+      {
+        "evidenceId": "new",
+        "endpoint": "a",
+        "method": "eth_getBlockByNumber",
+        "tag": "latest",
+        "status": "observed",
+        "observedAt": "2026-11-30T12:00:00Z",
+        "latencySeconds": 0.0,
+        "observationAgeSeconds": 0.0,
+        "blockAgeSeconds": 0.0,
+        "height": 100,
+        "blockHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+        "commitment": "providerReported:latest",
+        "freshness": "current",
+        "expiry": "withinPolicy",
+        "reorg": "none",
+        "chainBinding": "mainnet",
+        "nativeSha256": "054051bd528553b74b07b37b86e91f4a844b12805d4f070f25695f2aec696a2b"
+      }
+    ],
+    "comparisons": [],
+    "chainTruth": "notVerified",
+    "expiryMeaning": "localObservationPolicyOnly",
+    "original": {
+      "apiVersion": "2.0",
+      "evaluationAt": "2026-11-30T12:00:00Z",
+      "network": "ethereum-mainnet/1",
+      "observations": [
+        {
+          "endpoint": "a",
+          "httpStatus": 200,
+          "id": "chain-a",
+          "observedAt": "2026-11-30T12:00:00Z",
+          "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9",
+          "request": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "method": "eth_chainId",
+            "params": []
+          },
+          "startedAt": "2026-11-30T12:00:00Z",
+          "transport": "response"
+        },
+        {
+          "endpoint": "a",
+          "httpStatus": 200,
+          "id": "old",
+          "observedAt": "2026-11-30T12:00:00Z",
+          "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+          "request": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "method": "eth_getBlockByNumber",
+            "params": [
+              "latest",
+              false
+            ]
+          },
+          "startedAt": "2026-11-30T12:00:00Z",
+          "transport": "response"
+        },
+        {
+          "endpoint": "a",
+          "httpStatus": 200,
+          "id": "new",
+          "observedAt": "2026-11-30T12:00:00Z",
+          "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+          "request": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "method": "eth_getBlockByNumber",
+            "params": [
+              "latest",
+              false
+            ]
+          },
+          "startedAt": "2026-11-30T12:00:00Z",
+          "transport": "response"
+        }
+      ],
+      "policy": {
+        "lagBlocks": 3,
+        "maxBlockAgeSeconds": 120,
+        "maxCompareSkewSeconds": 10,
+        "maxObservationAgeSeconds": 60
+      },
+      "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+      "sdk": "python-stdlib-jsonrpc/1",
+      "version": "1.0"
+    }
+  },
+  "failure_identities": [
+    "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7:native-observation-claims/1:rpc-reorg-preserved"
+  ],
+  "config_sha256": "9c01ecd5271a578ff0106b4ef98f53a67c0718c0ce358e9d0cfbb5f5d28e252f",
+  "process_limits": {
+    "schema": "g4-owned-windows-job/1",
+    "timeoutSeconds": 10,
+    "memoryBytes": 805306368,
+    "processLimit": 8,
+    "cpuAffinityCount": 2,
+    "cpuAffinityMask": 3,
+    "killOnClose": true,
+    "kernelCapsReadBack": true,
+    "assignedWhileSuspended": true,
+    "terminalActiveProcesses": 0,
+    "totalOwnedProcesses": 2,
+    "peakJobMemoryBytes": 26501120,
+    "terminationReason": null
+  },
+  "runner_elapsed_ns": 660738900,
+  "nativeLegacyCalls": 0,
+  "oracle_elapsed_ns": 65900,
+  "output_sha256": "61b506450cbf59811866c890078ffba6b8d75e2121e5368867013201cb5e750d",
+  "outcome": "ORACLE_MISMATCH",
+  "artifact_sha256": "66ddf45df4009413b1c42d44b66fca83af88fb4499a9ec8fe545db03191397f2"
+}

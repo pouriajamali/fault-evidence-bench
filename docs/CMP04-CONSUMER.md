@@ -77,8 +77,8 @@ change without changing cutoff or expected output; changing the cutoff fails.
 The producer manifest's `nativeExecution=NOT_RUN` is preserved. G1's separately
 reported native build/database acceptance was not rerun by this consumer.
 
-Acceptance covers this pinned local profile, including its exact manifest and
-CPython 3.13 environment, not arbitrary TimeLeak recipes, other environments,
-AI advantage, CMP-01/03 network adapters or completion of G4's whole P3 phase.
-All work is local on the consumer branch. CI and publication remain prohibited;
-historical CI evidence is retained without presenting it as validation of this change.
+Acceptance covers this pinned profile, exact manifest and CPython 3.13, not
+arbitrary recipes/environments. Version 0.2.0 also runs the owner's actual OLS
+reproduce recipe and obtains MATCH; it does not rerun G1's native database build.
+CMP-01/03 use separate native adapters in COMPLEMENT-READINESS.md. Final public
+delivery is authorized in the existing repository; CI remains disabled.

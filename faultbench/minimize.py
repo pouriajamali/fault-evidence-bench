@@ -51,7 +51,7 @@ def minimize(record, predicate, max_attempts=MAX_ATTEMPTS):
         if not removed and attempts < max_attempts:
             state = "ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION"
             break
-    metadata = {
+    metadata = {"originMetadata": record["metadata"], "seed": record["metadata"].get("seed"),
         "lineage": {"parent_artifact_sha256": record["artifact_sha256"],
                     "parent_input_sha256": record["input_sha256"],
                     "selected_failure_identity": identity},
@@ -108,7 +108,6 @@ def minimize_network(record, predicate, max_attempts):
     while attempts < max_attempts:
         changed = False
         for index in range(len(rows(trace))):
-            if len(rows(trace)) == 1: continue
             if attempts >= max_attempts: break
             candidate = deepcopy(trace); del rows(candidate)[index]
             attempts += 1
@@ -120,7 +119,8 @@ def minimize_network(record, predicate, max_attempts):
             status = "ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION"; break
         if not changed and attempts < max_attempts:
             status = "ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION"; break
-    metadata = {"lineage": {"parent_artifact_sha256": record["artifact_sha256"],
+    metadata = {"originMetadata": deepcopy(record["metadata"]), "seed": record["metadata"].get("seed"),
+                "lineage": {"parent_artifact_sha256": record["artifact_sha256"],
                             "parent_input_sha256": record["input_sha256"], "selected_failure_identity": identity},
                 "minimization": {"algorithm": "greedy-native-observation-delete/1", "status": status,
                                  "before_records": before, "after_records": len(rows(trace)),

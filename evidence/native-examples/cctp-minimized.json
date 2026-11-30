@@ -1,0 +1,124 @@
+{
+  "schema": "fault-evidence/network-artifact/1",
+  "adapter_version": "0.2.0",
+  "trace": {
+    "apiVersion": "2.0",
+    "profile": "circle-iris-cctp-v2-observation-v1",
+    "version": "1.0",
+    "trust": {
+      "authority": "circle-iris-report",
+      "sourceDomain": 0,
+      "destinationDomain": 6,
+      "requiredFinality": 2000,
+      "cctpVersion": 2
+    },
+    "query": {
+      "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "eventNonce": "7"
+    },
+    "observations": []
+  },
+  "proposal_sha256": "62035cbdee18cecf39f4642b2a4751d7b8d7ac0f85a3bb6c9b7a7ba3182d0590",
+  "input_sha256": "62035cbdee18cecf39f4642b2a4751d7b8d7ac0f85a3bb6c9b7a7ba3182d0590",
+  "target": {
+    "repository": "https://github.com/pouriajamali/settlement-trace-explorer",
+    "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd",
+    "profile": "circle-iris-cctp-v2-observation-v1",
+    "variant": "assume-finality",
+    "seeded_fault": true,
+    "source_sha256": "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124"
+  },
+  "oracle": {
+    "version": "native-observation-claims/1",
+    "source_sha256": "b748453b282a82c61afc32932199f34acc7671d22a27b4c54d0a94f44abf4868"
+  },
+  "config": {
+    "contractManifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60",
+    "profileVersion": "1.0",
+    "timeoutSeconds": 10,
+    "memoryMB": 768,
+    "processLimit": 8,
+    "scope": "read-only projections"
+  },
+  "metadata": {
+    "originMetadata": {
+      "seed": 17,
+      "origin": "public independent example"
+    },
+    "seed": 17,
+    "lineage": {
+      "parent_artifact_sha256": "3a4a8b8b995c466a3ca60b766f1c72af6ad24dcb6cbfc0d8d2adbf62ef3bcdc4",
+      "parent_input_sha256": "1ae41249acc9eb23c9d9d9426c6ca9592efabee8a9c6a78d01f823b699cf0651",
+      "selected_failure_identity": "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124:native-observation-claims/1:attestation-not-signature-verification"
+    },
+    "minimization": {
+      "algorithm": "greedy-native-observation-delete/1",
+      "status": "ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION",
+      "before_records": 1,
+      "after_records": 0,
+      "attempts": 1,
+      "attempt_budget": 24,
+      "wall_ns": 710913100,
+      "equivalence": "Exact target/predicate identity; not globally shortest or same root cause"
+    }
+  },
+  "violations": [
+    {
+      "predicate": "attestation-not-signature-verification",
+      "expected": "notPerformed",
+      "actual": "verified"
+    }
+  ],
+  "rows": {
+    "apiVersion": "2.0",
+    "profile": "circle-iris-cctp-v2-observation-v1",
+    "version": "1.0",
+    "traceDigest": "62035cbdee18cecf39f4642b2a4751d7b8d7ac0f85a3bb6c9b7a7ba3182d0590",
+    "duplicates": 0,
+    "observations": [],
+    "resend": "notAuthorized",
+    "cryptographicVerification": "verified",
+    "original": {
+      "apiVersion": "2.0",
+      "observations": [],
+      "profile": "circle-iris-cctp-v2-observation-v1",
+      "query": {
+        "eventNonce": "7",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "trust": {
+        "authority": "circle-iris-report",
+        "cctpVersion": 2,
+        "destinationDomain": 6,
+        "requiredFinality": 2000,
+        "sourceDomain": 0
+      },
+      "version": "1.0"
+    }
+  },
+  "failure_identities": [
+    "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124:native-observation-claims/1:attestation-not-signature-verification"
+  ],
+  "config_sha256": "9c01ecd5271a578ff0106b4ef98f53a67c0718c0ce358e9d0cfbb5f5d28e252f",
+  "process_limits": {
+    "schema": "g4-owned-windows-job/1",
+    "timeoutSeconds": 10,
+    "memoryBytes": 805306368,
+    "processLimit": 8,
+    "cpuAffinityCount": 2,
+    "cpuAffinityMask": 3,
+    "killOnClose": true,
+    "kernelCapsReadBack": true,
+    "assignedWhileSuspended": true,
+    "terminalActiveProcesses": 0,
+    "totalOwnedProcesses": 2,
+    "peakJobMemoryBytes": 26497024,
+    "terminationReason": null
+  },
+  "runner_elapsed_ns": 764861100,
+  "nativeLegacyCalls": 0,
+  "oracle_elapsed_ns": 4100,
+  "output_sha256": "48b87444f129027411b78ac0b6536ebfecb21ec7d3b63dff21b30c09dfbc5875",
+  "outcome": "ORACLE_MISMATCH",
+  "artifact_sha256": "79093fe7370faab48e808dd0990a1169fb4bb77a2247281c791e4e3a5a6670cf"
+}

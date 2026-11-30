@@ -1,54 +1,15 @@
-# Replay artifact contract, version 1
+# Evidence identity and replay
 
-`fault-evidence/failure-artifact/1` binds a proposed trace to the exact public
-runner commit and original/mutated source digest, oracle source digest/version,
-adapter version, execution configuration and seed/candidate metadata. It stores
-every runner output row, oracle violation, measured target/oracle duration and
-the actual interpreter/platform. The input byte digest and canonical proposal
-digest are separate: invalid proposals have no executed input bytes.
+Book artifacts retain fault-evidence/artifact/1 and compatible adapter 0.1.0/0.2.0. Native records use fault-evidence/network-artifact/1, adapter 0.2.0 and native-observation-claims/1. Domains remain separate.
 
-`artifact_sha256` hashes the canonical JSON object with that field omitted.
-This detects accidental change. Anyone can recompute it; it is not a signature,
-proof of execution, source authenticity, human review or a CMP-04 implementation.
-Replay refuses unknown schema, target, oracle, adapter or configuration drift.
-It executes the pinned variant again and compares actual rows and predicates,
-excluding timing because timing is not deterministic.
+Records seal proposal/executed input, source/profile/variant, oracle/config/output digests, metadata/seed, predicates and resource proof. Native target identity includes source ZIP and consumer/worker/limiter bytes. Replay checks these before fresh execution and compares semantic output/predicates/outcome; timing and diagnostic memory peaks need not match. Digests are consistency checks, not authentication/signatures/truth.
 
-Outcomes:
+Outcomes distinguish NO_ORACLE_MISMATCH, ORACLE_MISMATCH, INVALID_PROPOSAL (book), REJECTED_INPUT (native) and HARNESS_ERROR. Crashes, missing runtime, timeouts, transport uncertainty and invalid proposals are not upstream bugs.
 
-| Outcome | Meaning |
-| --- | --- |
-| NO_ORACLE_MISMATCH | No violation in this bounded oracle; not complete correctness |
-| ORACLE_MISMATCH | Explicit expected/actual violation; seeded variants are artificial |
-| INVALID_PROPOSAL | Outside the fixed grammar or byte/record limit; not a bug |
-| HARNESS_ERROR | Crash, timeout, framing error or adapter failure; not a bug |
+Failure identity is target source/profile/variant digest + oracle version + predicate. Repeated seeds/observations do not add identities; several predicates may expose one planted mutation. Minimized children retain parent artifact/input, selected identity, original metadata/seed and attempts. Native empty rows may be valid; book empty input is outside its grammar. Budget exhaustion is explicit. One-record minimality is not global shortestness or same root cause.
 
-A failure identity is the target variant source digest, oracle predicate
-version and violated clause. Multiple seeds, trace variants and repeated events
-do not create additional identities. Several clauses can expose one seeded
-mechanism, so predicate identity counts must not be described as distinct bugs.
+The experiment verifier checks exact inventory/seed/slot/scenario/variant/protocol/identity bindings, then actually re-executes all 384 records. Replay cost is separate from search. Inference ran once, without retries for improved outcomes.
 
-The comparison report keeps search execution opportunity counts equal. Actual
-generation, runner, oracle and logging durations are reported rather than
-declared equal. Every submitted candidate consumes its opportunity even if
-invalid or the harness fails. Reproduction runs are a separate validation
-cost, not additional search opportunities. The verifier checks the exact file
-inventory, seed/candidate/variant binding, regenerated candidate trace, outcome
-counts and identity set against the sealed artifacts; missing/extra records fail.
+Jobs enforce committed-memory/active-process limits, affinity, suspended assignment, kill-on-close, timeout and monitored output. Output can exceed the threshold between polls before termination; there is no filesystem quota or byte-perfect streaming cap. Peak memory is not an RSS cap. Trusted pinned sources/fixed argv execute; model/trace strings never become code. No hardened filesystem/network sandbox is claimed.
 
-The fixed corpus is five handwritten known controls, repeated to fill the
-registered budget. Random generation is a deterministic bounded grammar and
-does not adapt to target results. These are descriptive sensitivity checks on
-three artificial mutations, with original-target controls as the explicit
-false-positive denominator. They are not independent statistical samples or
-competitor benchmarks. AI proposal metadata, generation cost and holdout
-provenance are separate later gates; the baseline is never renamed an AI arm.
-
-The worker executes a fixed argv with `shell=False` in a fresh directory under
-the checkout's `.build/`, isolated Python mode and a two-second timeout. Only
-the digest-pinned original or three built-in source substitutions can execute;
-proposal strings pass a closed grammar. Input size and record count are checked
-before execution. Output size is checked after capture: this is a correctness
-boundary for trusted bounded targets, **not** a hard streaming-memory limit.
-There is no OS-enforced filesystem/network sandbox or general untrusted-code
-execution. Expanding that trust boundary requires new isolation qualification.
+CMP-04 is a separately sealed optional binding; bound artifacts require the exact producer run before target replay. Unbound legacy records carry no CMP-04 claim. OLS output never replaces the G4 oracle/trace.

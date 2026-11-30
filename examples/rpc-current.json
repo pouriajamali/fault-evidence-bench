@@ -1,0 +1,49 @@
+{
+  "apiVersion": "2.0",
+  "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+  "version": "1.0",
+  "network": "ethereum-mainnet/1",
+  "sdk": "python-stdlib-jsonrpc/1",
+  "policy": {
+    "maxObservationAgeSeconds": 60,
+    "maxBlockAgeSeconds": 120,
+    "lagBlocks": 3,
+    "maxCompareSkewSeconds": 10
+  },
+  "evaluationAt": "2026-11-30T12:00:00Z",
+  "observations": [
+    {
+      "id": "chain-a",
+      "endpoint": "a",
+      "startedAt": "2026-11-30T12:00:00Z",
+      "observedAt": "2026-11-30T12:00:00Z",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_chainId",
+        "params": []
+      },
+      "httpStatus": 200,
+      "transport": "response",
+      "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9"
+    },
+    {
+      "id": "block",
+      "endpoint": "a",
+      "startedAt": "2026-11-30T12:00:00Z",
+      "observedAt": "2026-11-30T12:00:00Z",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "eth_getBlockByNumber",
+        "params": [
+          "latest",
+          false
+        ]
+      },
+      "httpStatus": 200,
+      "transport": "response",
+      "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19"
+    }
+  ]
+}

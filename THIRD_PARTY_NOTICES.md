@@ -22,3 +22,26 @@ inside the archive. The five producer result-pair fixtures in
 invalid cases. They contain synthetic results, not private source snapshots,
 native binaries or real market/account data. This local copy is not an upstream
 release/publication claim; G1's contracts and original handoff are not changed.
+
+## G2 native producers
+
+The unchanged API 2.0/profile 1.0 contract and full MIT source ZIPs in vendor/
+come from https://github.com/pouriajamali/settlement-trace-explorer at public
+commit 5a37c19f0338190fedb4690d9bc90519b88e72cd. Source ZIP SHA-256:
+b50ad67b7b4dce80e4003a9829b617381261159fabb7c463872a18742f473776;
+contract ZIP: 6f3d23265841bbf3aa8b88a328b0e527a058396ee7bc8ef6020685047bd9ab6a.
+Original licenses, native-unit and public fixture declarations and inventories
+remain inside. vendor/g2-native/ contains accepted TraceCli/SettlementTrace
+assemblies/configs, individual hashes in pins.json, and the original MIT notice.
+The runtime is not bundled. No private ledgers/source snapshots are included.
+The Job helper design adapts the same licensed producer's Windows Job approach,
+with G4-owned limits, diagnostics and tests; stronger isolation is not claimed.
+
+## Optional local inference assets (not distributed)
+
+Measured assets: [SmolLM2-135M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/main/README.md)
+Q4_K_M (Apache-2.0), [llama.cpp b12777 CPU](https://github.com/ggml-org/llama.cpp/blob/b12777/LICENSE)
+(MIT). Model/engine files are checked against the 53-file
+evaluation/model-assets.json inventory. Weights, engine and shared caches are
+excluded from distribution. Exact hashes are in the protocol; existing local
+asset reuse does not change upstream authorship.

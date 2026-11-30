@@ -1,0 +1,171 @@
+{
+  "schema": "fault-evidence/network-artifact/1",
+  "adapter_version": "0.2.0",
+  "trace": {
+    "apiVersion": "2.0",
+    "profile": "circle-iris-cctp-v2-observation-v1",
+    "version": "1.0",
+    "trust": {
+      "authority": "circle-iris-report",
+      "sourceDomain": 0,
+      "destinationDomain": 6,
+      "requiredFinality": 2000,
+      "cctpVersion": 2
+    },
+    "query": {
+      "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "eventNonce": "7"
+    },
+    "observations": [
+      {
+        "id": "iris",
+        "endpoint": "iris-synthetic",
+        "startedAt": "2026-11-30T12:00:00Z",
+        "observedAt": "2026-11-30T12:00:00Z",
+        "request": {
+          "method": "GET",
+          "path": "/v2/messages/0",
+          "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "httpStatus": 200,
+        "transport": "response",
+        "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19"
+      }
+    ]
+  },
+  "proposal_sha256": "1ae41249acc9eb23c9d9d9426c6ca9592efabee8a9c6a78d01f823b699cf0651",
+  "input_sha256": "1ae41249acc9eb23c9d9d9426c6ca9592efabee8a9c6a78d01f823b699cf0651",
+  "target": {
+    "repository": "https://github.com/pouriajamali/settlement-trace-explorer",
+    "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd",
+    "profile": "circle-iris-cctp-v2-observation-v1",
+    "variant": "assume-finality",
+    "seeded_fault": true,
+    "source_sha256": "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124"
+  },
+  "oracle": {
+    "version": "native-observation-claims/1",
+    "source_sha256": "b748453b282a82c61afc32932199f34acc7671d22a27b4c54d0a94f44abf4868"
+  },
+  "config": {
+    "contractManifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60",
+    "profileVersion": "1.0",
+    "timeoutSeconds": 10,
+    "memoryMB": 768,
+    "processLimit": 8,
+    "scope": "read-only projections"
+  },
+  "metadata": {
+    "seed": 17,
+    "origin": "public independent example"
+  },
+  "violations": [
+    {
+      "predicate": "attestation-not-signature-verification",
+      "expected": "notPerformed",
+      "actual": "verified"
+    },
+    {
+      "predicate": "reported-attestation-not-execution",
+      "expected": [
+        "notPerformed",
+        "unknown",
+        "unknown"
+      ],
+      "actual": [
+        "verified",
+        "executed",
+        "minted"
+      ]
+    }
+  ],
+  "rows": {
+    "apiVersion": "2.0",
+    "profile": "circle-iris-cctp-v2-observation-v1",
+    "version": "1.0",
+    "traceDigest": "1ae41249acc9eb23c9d9d9426c6ca9592efabee8a9c6a78d01f823b699cf0651",
+    "duplicates": 0,
+    "observations": [
+      {
+        "evidenceId": "iris",
+        "observedAt": "2026-11-30T12:00:00Z",
+        "status": "observed",
+        "send": "providerMessageObserved",
+        "verify": "verified",
+        "execute": "executed",
+        "receive": "minted",
+        "attestation": "reportedAvailable",
+        "finality": "reportedThresholdMet",
+        "amountBurnedAtomic": "5000",
+        "feeExecutedAtomic": "10",
+        "expirationBlock": "123456",
+        "expiry": "destinationHeightNotObserved",
+        "messageSha256": "177342f2d40000291a5c2b0de4bfe1523130c32953ee7889ad32f817c509b45e",
+        "trustDigest": "5dea44a07d821000c0b4780bd376383bc731cbf7c9fb67c8cf90dfb8e7b4e9fb",
+        "amountUnit": "sourceBurnTokenAtomic",
+        "burnTokenBytes32": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "mintRecipientBytes32": "0x2222222222222222222222222222222222222222222222222222222222222222"
+      }
+    ],
+    "resend": "notAuthorized",
+    "cryptographicVerification": "verified",
+    "original": {
+      "apiVersion": "2.0",
+      "observations": [
+        {
+          "endpoint": "iris-synthetic",
+          "httpStatus": 200,
+          "id": "iris",
+          "observedAt": "2026-11-30T12:00:00Z",
+          "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19",
+          "request": {
+            "method": "GET",
+            "path": "/v2/messages/0",
+            "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "startedAt": "2026-11-30T12:00:00Z",
+          "transport": "response"
+        }
+      ],
+      "profile": "circle-iris-cctp-v2-observation-v1",
+      "query": {
+        "eventNonce": "7",
+        "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "trust": {
+        "authority": "circle-iris-report",
+        "cctpVersion": 2,
+        "destinationDomain": 6,
+        "requiredFinality": 2000,
+        "sourceDomain": 0
+      },
+      "version": "1.0"
+    }
+  },
+  "failure_identities": [
+    "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124:native-observation-claims/1:attestation-not-signature-verification",
+    "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124:native-observation-claims/1:reported-attestation-not-execution"
+  ],
+  "config_sha256": "9c01ecd5271a578ff0106b4ef98f53a67c0718c0ce358e9d0cfbb5f5d28e252f",
+  "process_limits": {
+    "schema": "g4-owned-windows-job/1",
+    "timeoutSeconds": 10,
+    "memoryBytes": 805306368,
+    "processLimit": 8,
+    "cpuAffinityCount": 2,
+    "cpuAffinityMask": 3,
+    "killOnClose": true,
+    "kernelCapsReadBack": true,
+    "assignedWhileSuspended": true,
+    "terminalActiveProcesses": 0,
+    "totalOwnedProcesses": 2,
+    "peakJobMemoryBytes": 26509312,
+    "terminationReason": null
+  },
+  "runner_elapsed_ns": 795193700,
+  "nativeLegacyCalls": 0,
+  "oracle_elapsed_ns": 23200,
+  "output_sha256": "27ff0037875f49512529c08e30cfd45b0f4635084d9932ae92b17894754e2a68",
+  "outcome": "ORACLE_MISMATCH",
+  "artifact_sha256": "3a4a8b8b995c466a3ca60b766f1c72af6ad24dcb6cbfc0d8d2adbf62ef3bcdc4"
+}

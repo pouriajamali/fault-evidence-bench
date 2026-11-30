@@ -1,0 +1,56 @@
+{
+  "apiVersion": "2.0",
+  "kind": "legacy-lifi",
+  "trace": {
+    "traceVersion": "1.0",
+    "profile": "lifi-status-observation-v1",
+    "intent": {
+      "requestId": "demo-A",
+      "task": "echo",
+      "model": "synthetic-v1",
+      "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sourceChain": 1,
+      "destinationChain": 137,
+      "assetId": "synthetic:USD-A",
+      "decimals": 6,
+      "minimumAtomic": "1000000",
+      "chargeAtomic": "1000000"
+    },
+    "events": [
+      {
+        "id": "provider-0",
+        "kind": "provider",
+        "observedAt": "2026-11-23T10:00:00Z",
+        "native": {
+          "status": "DONE",
+          "substatus": "COMPLETED",
+          "receiving": {
+            "amount": "1000000",
+            "chainId": 137,
+            "token": {
+              "address": "synthetic:USD-A",
+              "decimals": 6
+            }
+          },
+          "vendorExtra": {
+            "keep": [
+              "native",
+              1
+            ]
+          }
+        }
+      },
+      {
+        "id": "freshness-2",
+        "kind": "freshness",
+        "observedAt": "2026-11-23T10:00:02Z",
+        "native": {
+          "state": "current",
+          "height": 123,
+          "commitment": "provider-declared"
+        }
+      }
+    ]
+  }
+}

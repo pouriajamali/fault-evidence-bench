@@ -1,0 +1,2620 @@
+{
+  "schema": "fault-evidence-delivery-results/1",
+  "version": "0.2.0",
+  "author": "Pouria Jamali",
+  "maintainer": "https://github.com/pouriajamali",
+  "environment": {
+    "os": "Windows-11-10.0.26100-SP0",
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "dotnetRuntime": "10.0.15",
+    "operator": "same source owner; no external reviewer"
+  },
+  "commands": [
+    "python -B tools/verify.py --out <new-tests.json>",
+    "python -B tools/accept_all.py --out <new-consumer-directory> [--native-capture <pinned historical capture>]",
+    "python -B tools/ai_experiment.py --out <new-ai-directory>",
+    "python -B tools/verify_experiment.py <recorded-experiment> --out <new-replay.json>"
+  ],
+  "tests": {
+    "schema": "g4-local-verification/1",
+    "passed": true,
+    "tests": 44,
+    "returncode": 0,
+    "processLimits": {
+      "schema": "g4-owned-windows-job/1",
+      "timeoutSeconds": 240,
+      "memoryBytes": 1610612736,
+      "processLimit": 16,
+      "cpuAffinityCount": 2,
+      "cpuAffinityMask": 3,
+      "killOnClose": true,
+      "kernelCapsReadBack": true,
+      "assignedWhileSuspended": true,
+      "terminalActiveProcesses": 0,
+      "totalOwnedProcesses": 534,
+      "peakJobMemoryBytes": 105443328,
+      "terminationReason": null
+    },
+    "log": "test_all_four_owner_negative_cases_stop_before_actual_downstream (test_cmp04.CMP04ConsumerTests.test_all_four_owner_negative_cases_stop_before_actual_downstream) ... ok\r\ntest_binding_cannot_be_reused_for_a_different_trace_or_predicate (test_cmp04.CMP04ConsumerTests.test_binding_cannot_be_reused_for_a_different_trace_or_predicate) ... ok\r\ntest_bound_artifact_cannot_replay_without_context_or_skip_its_binding (test_cmp04.CMP04ConsumerTests.test_bound_artifact_cannot_replay_without_context_or_skip_its_binding) ... ok\r\ntest_cli_uses_owned_evidence_replay_path_and_exact_negative_reasons (test_cmp04.CMP04ConsumerTests.test_cli_uses_owned_evidence_replay_path_and_exact_negative_reasons) ... ok\r\ntest_producer_recipe_input_code_config_and_output_are_bound (test_cmp04.CMP04ConsumerTests.test_producer_recipe_input_code_config_and_output_are_bound) ... ok\r\ntest_receipt_time_does_not_rewrite_publication_or_revision (test_cmp04.CMP04ConsumerTests.test_receipt_time_does_not_rewrite_publication_or_revision) ... ok\r\ntest_tampered_binding_breaks_outer_artifact_seal_before_replay (test_cmp04.CMP04ConsumerTests.test_tampered_binding_breaks_outer_artifact_seal_before_replay) ... ok\r\ntest_time_domain_or_unqualified_scope_claim_changes_fail_closed (test_cmp04.CMP04ConsumerTests.test_time_domain_or_unqualified_scope_claim_changes_fail_closed) ... ok\r\ntest_valid_owner_manifest_gates_real_g4_failure_replay (test_cmp04.CMP04ConsumerTests.test_valid_owner_manifest_gates_real_g4_failure_replay) ... ok\r\ntest_wrong_kit_hash_is_rejected_before_verifier_or_book_execution (test_cmp04.CMP04ConsumerTests.test_wrong_kit_hash_is_rejected_before_verifier_or_book_execution) ... ok\r\ntest_artifact_is_replayable_and_failure_identity_stable (test_evidence.EvidenceContracts.test_artifact_is_replayable_and_failure_identity_stable) ... ok\r\ntest_artifact_tampering_and_resealed_config_drift_fail (test_evidence.EvidenceContracts.test_artifact_tampering_and_resealed_config_drift_fail) ... ok\r\ntest_control_replay_does_not_claim_discovered_failure (test_evidence.EvidenceContracts.test_control_replay_does_not_claim_discovered_failure) ... ok\r\ntest_harness_error_and_invalid_proposal_never_become_bugs (test_evidence.EvidenceContracts.test_harness_error_and_invalid_proposal_never_become_bugs) ... ok\r\ntest_random_is_seeded_valid_and_has_no_ai_substitute (test_evidence.EvidenceContracts.test_random_is_seeded_valid_and_has_no_ai_substitute) ... ok\r\ntest_write_refuses_overwrite (test_evidence.EvidenceContracts.test_write_refuses_overwrite) ... ok\r\ntest_all_seeded_mechanisms_keep_the_exact_selected_predicate (test_minimize.ShrinkContracts.test_all_seeded_mechanisms_keep_the_exact_selected_predicate) ... ok\r\ntest_correct_control_wrong_predicate_or_invalid_budget_cannot_shrink (test_minimize.ShrinkContracts.test_correct_control_wrong_predicate_or_invalid_budget_cannot_shrink) ... ok\r\ntest_exhausted_budget_makes_no_minimality_claim (test_minimize.ShrinkContracts.test_exhausted_budget_makes_no_minimality_claim) ... ok\r\ntest_repeated_traces_do_not_inflate_property_identity_count (test_minimize.ShrinkContracts.test_repeated_traces_do_not_inflate_property_identity_count) ... ok\r\ntest_43_native_literal_expectations_and_independent_oracle (test_network.NetworkAcceptance.test_43_native_literal_expectations_and_independent_oracle) ... ok\r\ntest_49_lifi_vectors_48_native_runs_and_one_preflight_profile_rejection (test_network.NetworkAcceptance.test_49_lifi_vectors_48_native_runs_and_one_preflight_profile_rejection) ... ok\r\ntest_equal_budget_candidate_reuses_one_real_projection_for_four_variants (test_network.NetworkAcceptance.test_equal_budget_candidate_reuses_one_real_projection_for_four_variants) ... ok\r\ntest_minimization_checks_last_native_observation_and_retains_seed (test_network.NetworkAcceptance.test_minimization_checks_last_native_observation_and_retains_seed) ... ok\r\ntest_mutant_is_seeded_not_upstream_bug_and_resealed_drift_fails (test_network.NetworkAcceptance.test_mutant_is_seeded_not_upstream_bug_and_resealed_drift_fails) ... ok\r\ntest_native_failure_artifact_replay_minimize_and_dedup (test_network.NetworkAcceptance.test_native_failure_artifact_replay_minimize_and_dedup) ... ok\r\ntest_positive_rpc_cctp_and_lifi_admit_read_only_analysis_not_effects (test_network.NetworkAcceptance.test_positive_rpc_cctp_and_lifi_admit_read_only_analysis_not_effects) ... ok\r\ntest_stale_reorg_unknown_timeout_hold_before_downstream_analysis (test_network.NetworkAcceptance.test_stale_reorg_unknown_timeout_hold_before_downstream_analysis) ... ok\r\ntest_wrong_schema_version_digest_or_missing_fields_never_start_producer (test_network.NetworkAcceptance.test_wrong_schema_version_digest_or_missing_fields_never_start_producer) ... ok\r\ntest_output_limit_is_harness_failure_not_target_bug (test_process_limits.RealKernelLimits.test_output_limit_is_harness_failure_not_target_bug) ... ok\r\ntest_real_memory_cap_refuses_large_allocation (test_process_limits.RealKernelLimits.test_real_memory_cap_refuses_large_allocation) ... ok\r\ntest_real_process_cap_denies_extra_worker (test_process_limits.RealKernelLimits.test_real_process_cap_denies_extra_worker) ... ok\r\ntest_real_timeout_kills_worker_and_descendants (test_process_limits.RealKernelLimits.test_real_timeout_kills_worker_and_descendants) ... ok\r\ntest_all_original_upstream_expected_states_unchanged (test_recovery.RecoveryOracleTests.test_all_original_upstream_expected_states_unchanged) ... ok\r\ntest_atomicity_predicate_is_separate_from_state_machine (test_recovery.RecoveryOracleTests.test_atomicity_predicate_is_separate_from_state_machine) ... ok\r\ntest_bad_output_is_harness_failure_not_discovery (test_recovery.RecoveryOracleTests.test_bad_output_is_harness_failure_not_discovery) ... ok\r\ntest_correct_target_never_called_bug_on_controls (test_recovery.RecoveryOracleTests.test_correct_target_never_called_bug_on_controls) ... ok\r\ntest_each_seeded_fault_has_explicit_witness (test_recovery.RecoveryOracleTests.test_each_seeded_fault_has_explicit_witness) ... ok\r\ntest_handwritten_truth_not_target_generated (test_recovery.RecoveryOracleTests.test_handwritten_truth_not_target_generated) ... ok\r\ntest_model_proposals_cannot_be_code_or_expand_domain (test_recovery.RecoveryOracleTests.test_model_proposals_cannot_be_code_or_expand_domain) ... ok\r\ntest_timeout_or_crash_is_never_bug (test_recovery.RecoveryOracleTests.test_timeout_or_crash_is_never_bug) ... ok\r\ntest_unknown_or_changed_target_rejected (test_recovery.RecoveryOracleTests.test_unknown_or_changed_target_rejected) ... ok\r\ntest_missing_or_misbound_result_cannot_count_as_replayed_run (test_run_inventory.RunInventoryTests.test_missing_or_misbound_result_cannot_count_as_replayed_run) ... ok\r\ntest_summary_cannot_inflate_failure_counts (test_run_inventory.RunInventoryTests.test_summary_cannot_inflate_failure_counts) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 44 tests in 100.563s\r\n\r\nOK\r\n"
+  },
+  "complements": {
+    "schema": "g4-complement-acceptance/1",
+    "status": "PASS",
+    "network": {
+      "cases": 21,
+      "readOnlyAdmits": 3,
+      "holds": 13,
+      "preflightRejects": 5
+    },
+    "CMP04": {
+      "cases": 5,
+      "positiveActualBookRuns": 1,
+      "negativePreReplayBlocks": 4
+    },
+    "CMP04ProducerReproduction": {
+      "nativeExecution": "NOT_RUN",
+      "outputSha256": "10df290d21b01cfff814d02a274879b835bb573ff998778a28c829cc3b7bf773",
+      "schema": "timeleak.reproduction/v1",
+      "scope": "Observed same-environment deterministic synthetic result; no universal hardware bit-identity promise.",
+      "status": "MATCH"
+    },
+    "scope": "Consumer-owned actual code paths; TimeLeak OLS and G4 book/native-observation payloads remain distinct. No external effects."
+  },
+  "nativeAcceptance": {
+    "schema": "g4-native-consumer-acceptance/1",
+    "status": "PASS",
+    "producerCommit": "5a37c19f0338190fedb4690d9bc90519b88e72cd",
+    "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60",
+    "apiVersion": "2.0",
+    "profileVersion": "1.0",
+    "cases": [
+      {
+        "case": "rpc-current",
+        "expected": "ADMIT_READ_ONLY_EVIDENCE",
+        "actual": "ADMIT_READ_ONLY_EVIDENCE",
+        "result": {
+          "status": "ADMIT_READ_ONLY_EVIDENCE",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 1,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+            "version": "1.0",
+            "traceDigest": "c20f3fb61d7c67c1d72a4593995d4a39eaec03eef6bf8cbbe131cf04619c4ea8",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "chain-a",
+                "endpoint": "a",
+                "method": "eth_chainId",
+                "tag": null,
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "1b4c9948350921489f387c8ac3eddf70c737d393b182e71eba1ff4c83a96dc9e"
+              },
+              {
+                "evidenceId": "block",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": 0.0,
+                "height": 100,
+                "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "commitment": "providerReported:latest",
+                "freshness": "current",
+                "expiry": "withinPolicy",
+                "reorg": "noConflictObserved",
+                "chainBinding": "mainnet",
+                "nativeSha256": "fd059aebc1a7b486e8e175836440ecb42608e30054381f49102471173475f4ea"
+              }
+            ],
+            "comparisons": [],
+            "chainTruth": "notVerified",
+            "expiryMeaning": "localObservationPolicyOnly",
+            "original": {
+              "apiVersion": "2.0",
+              "evaluationAt": "2026-11-30T12:00:00Z",
+              "network": "ethereum-mainnet/1",
+              "observations": [
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "chain-a",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_chainId",
+                    "params": []
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "block",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "policy": {
+                "lagBlocks": 3,
+                "maxBlockAgeSeconds": 120,
+                "maxCompareSkewSeconds": 10,
+                "maxObservationAgeSeconds": 60
+              },
+              "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+              "sdk": "python-stdlib-jsonrpc/1",
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26247168,
+            "terminationReason": null
+          },
+          "elapsed_ns": 629584300,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "rpc-old-block",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+            "version": "1.0",
+            "traceDigest": "94ddcb54d532738016fc27ddd006696bf2ae8790a9a67269d8a4832736b085e3",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "chain-a",
+                "endpoint": "a",
+                "method": "eth_chainId",
+                "tag": null,
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "1b4c9948350921489f387c8ac3eddf70c737d393b182e71eba1ff4c83a96dc9e"
+              },
+              {
+                "evidenceId": "block",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": 121.0,
+                "height": 100,
+                "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "commitment": "providerReported:latest",
+                "freshness": "staleBlock",
+                "expiry": "withinPolicy",
+                "reorg": "noConflictObserved",
+                "chainBinding": "mainnet",
+                "nativeSha256": "81da5bf90e4b7ffc10a28436bad76a7e0056963e0d098c0f37cd619ce8376efa"
+              }
+            ],
+            "comparisons": [],
+            "chainTruth": "notVerified",
+            "expiryMeaning": "localObservationPolicyOnly",
+            "original": {
+              "apiVersion": "2.0",
+              "evaluationAt": "2026-11-30T12:00:00Z",
+              "network": "ethereum-mainnet/1",
+              "observations": [
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "chain-a",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_chainId",
+                    "params": []
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "block",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NGM3IiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "policy": {
+                "lagBlocks": 3,
+                "maxBlockAgeSeconds": 120,
+                "maxCompareSkewSeconds": 10,
+                "maxObservationAgeSeconds": 60
+              },
+              "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+              "sdk": "python-stdlib-jsonrpc/1",
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26230784,
+            "terminationReason": null
+          },
+          "elapsed_ns": 552274600,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "rpc-observation-expired",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+            "version": "1.0",
+            "traceDigest": "d444e3633c805369dfee573a2be385a27399124b77a580bcac4b356a65bfbeaa",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "chain-a",
+                "endpoint": "a",
+                "method": "eth_chainId",
+                "tag": null,
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 120.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "1b4c9948350921489f387c8ac3eddf70c737d393b182e71eba1ff4c83a96dc9e"
+              },
+              {
+                "evidenceId": "block",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 120.0,
+                "blockAgeSeconds": 0.0,
+                "height": 100,
+                "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "commitment": "providerReported:latest",
+                "freshness": "current",
+                "expiry": "expiredObservation",
+                "reorg": "noConflictObserved",
+                "chainBinding": "mainnet",
+                "nativeSha256": "fd059aebc1a7b486e8e175836440ecb42608e30054381f49102471173475f4ea"
+              }
+            ],
+            "comparisons": [],
+            "chainTruth": "notVerified",
+            "expiryMeaning": "localObservationPolicyOnly",
+            "original": {
+              "apiVersion": "2.0",
+              "evaluationAt": "2026-11-30T12:02:00Z",
+              "network": "ethereum-mainnet/1",
+              "observations": [
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "chain-a",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_chainId",
+                    "params": []
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "block",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "policy": {
+                "lagBlocks": 3,
+                "maxBlockAgeSeconds": 120,
+                "maxCompareSkewSeconds": 10,
+                "maxObservationAgeSeconds": 60
+              },
+              "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+              "sdk": "python-stdlib-jsonrpc/1",
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26238976,
+            "terminationReason": null
+          },
+          "elapsed_ns": 556952400,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "rpc-same-height-change",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+            "version": "1.0",
+            "traceDigest": "0f0d4fb3880100f1115af3c0136a7c29f05a3cc4e44fa5c755ec0a8cc94b8281",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "chain-a",
+                "endpoint": "a",
+                "method": "eth_chainId",
+                "tag": null,
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "1b4c9948350921489f387c8ac3eddf70c737d393b182e71eba1ff4c83a96dc9e"
+              },
+              {
+                "evidenceId": "old",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": 0.0,
+                "height": 100,
+                "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "commitment": "providerReported:latest",
+                "freshness": "current",
+                "expiry": "withinPolicy",
+                "reorg": "noConflictObserved",
+                "chainBinding": "mainnet",
+                "nativeSha256": "fd059aebc1a7b486e8e175836440ecb42608e30054381f49102471173475f4ea"
+              },
+              {
+                "evidenceId": "new",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": 0.0,
+                "height": 100,
+                "blockHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+                "commitment": "providerReported:latest",
+                "freshness": "current",
+                "expiry": "withinPolicy",
+                "reorg": "sameHeightHashChanged",
+                "chainBinding": "mainnet",
+                "nativeSha256": "054051bd528553b74b07b37b86e91f4a844b12805d4f070f25695f2aec696a2b"
+              }
+            ],
+            "comparisons": [],
+            "chainTruth": "notVerified",
+            "expiryMeaning": "localObservationPolicyOnly",
+            "original": {
+              "apiVersion": "2.0",
+              "evaluationAt": "2026-11-30T12:00:00Z",
+              "network": "ethereum-mainnet/1",
+              "observations": [
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "chain-a",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_chainId",
+                    "params": []
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "old",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "new",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "policy": {
+                "lagBlocks": 3,
+                "maxBlockAgeSeconds": 120,
+                "maxCompareSkewSeconds": 10,
+                "maxObservationAgeSeconds": 60
+              },
+              "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+              "sdk": "python-stdlib-jsonrpc/1",
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26505216,
+            "terminationReason": null
+          },
+          "elapsed_ns": 573772800,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "rpc-regression",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+            "version": "1.0",
+            "traceDigest": "b4c121a225b75aa10960089cb3d3d1fdbcd55036e9719ce98bb989c0e752a914",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "chain-a",
+                "endpoint": "a",
+                "method": "eth_chainId",
+                "tag": null,
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "1b4c9948350921489f387c8ac3eddf70c737d393b182e71eba1ff4c83a96dc9e"
+              },
+              {
+                "evidenceId": "old",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": 0.0,
+                "height": 100,
+                "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "commitment": "providerReported:latest",
+                "freshness": "current",
+                "expiry": "withinPolicy",
+                "reorg": "noConflictObserved",
+                "chainBinding": "mainnet",
+                "nativeSha256": "fd059aebc1a7b486e8e175836440ecb42608e30054381f49102471173475f4ea"
+              },
+              {
+                "evidenceId": "new",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": 0.0,
+                "height": 99,
+                "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "commitment": "providerReported:latest",
+                "freshness": "current",
+                "expiry": "withinPolicy",
+                "reorg": "heightRegressed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "dca7fd1cd2c830e05feeca8f034665a7fd54ee1e983356e3736e8d401fa5999f"
+              }
+            ],
+            "comparisons": [],
+            "chainTruth": "notVerified",
+            "expiryMeaning": "localObservationPolicyOnly",
+            "original": {
+              "apiVersion": "2.0",
+              "evaluationAt": "2026-11-30T12:00:00Z",
+              "network": "ethereum-mainnet/1",
+              "observations": [
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "chain-a",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_chainId",
+                    "params": []
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "old",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "new",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDYzIiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "policy": {
+                "lagBlocks": 3,
+                "maxBlockAgeSeconds": 120,
+                "maxCompareSkewSeconds": 10,
+                "maxObservationAgeSeconds": 60
+              },
+              "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+              "sdk": "python-stdlib-jsonrpc/1",
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26513408,
+            "terminationReason": null
+          },
+          "elapsed_ns": 576270600,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "rpc-parent-change",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+            "version": "1.0",
+            "traceDigest": "e253fc601526c3a2a0a424d3ffe5dbaa3bf083e8cfe276615d7c9419f9a4f5fd",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "chain-a",
+                "endpoint": "a",
+                "method": "eth_chainId",
+                "tag": null,
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "1b4c9948350921489f387c8ac3eddf70c737d393b182e71eba1ff4c83a96dc9e"
+              },
+              {
+                "evidenceId": "old",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": 0.0,
+                "height": 100,
+                "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "commitment": "providerReported:latest",
+                "freshness": "current",
+                "expiry": "withinPolicy",
+                "reorg": "noConflictObserved",
+                "chainBinding": "mainnet",
+                "nativeSha256": "fd059aebc1a7b486e8e175836440ecb42608e30054381f49102471173475f4ea"
+              },
+              {
+                "evidenceId": "new",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": 0.0,
+                "height": 101,
+                "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "commitment": "providerReported:latest",
+                "freshness": "current",
+                "expiry": "withinPolicy",
+                "reorg": "parentMismatch",
+                "chainBinding": "mainnet",
+                "nativeSha256": "4c21b892925a11317b52ca28522ec78838a19bc190b32b98c753eeda951cc3a7"
+              }
+            ],
+            "comparisons": [],
+            "chainTruth": "notVerified",
+            "expiryMeaning": "localObservationPolicyOnly",
+            "original": {
+              "apiVersion": "2.0",
+              "evaluationAt": "2026-11-30T12:00:00Z",
+              "network": "ethereum-mainnet/1",
+              "observations": [
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "chain-a",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_chainId",
+                    "params": []
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "old",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "new",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY1IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweGZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmYiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "policy": {
+                "lagBlocks": 3,
+                "maxBlockAgeSeconds": 120,
+                "maxCompareSkewSeconds": 10,
+                "maxObservationAgeSeconds": 60
+              },
+              "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+              "sdk": "python-stdlib-jsonrpc/1",
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26505216,
+            "terminationReason": null
+          },
+          "elapsed_ns": 575154500,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "rpc-null",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+            "version": "1.0",
+            "traceDigest": "c8069aea33baefca52257ab85f9492ca68c749ab1a944c236b23a2fb4da2074b",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "chain-a",
+                "endpoint": "a",
+                "method": "eth_chainId",
+                "tag": null,
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "1b4c9948350921489f387c8ac3eddf70c737d393b182e71eba1ff4c83a96dc9e"
+              },
+              {
+                "evidenceId": "block",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "missing",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "1b9f3e593e73354720f2329c7bc53c56abf4ef1c4ce38ecc7d6aa26c211b9685"
+              }
+            ],
+            "comparisons": [],
+            "chainTruth": "notVerified",
+            "expiryMeaning": "localObservationPolicyOnly",
+            "original": {
+              "apiVersion": "2.0",
+              "evaluationAt": "2026-11-30T12:00:00Z",
+              "network": "ethereum-mainnet/1",
+              "observations": [
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "chain-a",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_chainId",
+                    "params": []
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "block",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6bnVsbH0=",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "policy": {
+                "lagBlocks": 3,
+                "maxBlockAgeSeconds": 120,
+                "maxCompareSkewSeconds": 10,
+                "maxObservationAgeSeconds": 60
+              },
+              "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+              "sdk": "python-stdlib-jsonrpc/1",
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26501120,
+            "terminationReason": null
+          },
+          "elapsed_ns": 601945800,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "rpc-timeout",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+            "version": "1.0",
+            "traceDigest": "0ffd0639a4787d459bad119e19ca08c705c3c4892e446bc4bfba163a43196379",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "chain-a",
+                "endpoint": "a",
+                "method": "eth_chainId",
+                "tag": null,
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "1b4c9948350921489f387c8ac3eddf70c737d393b182e71eba1ff4c83a96dc9e"
+              },
+              {
+                "evidenceId": "block",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "timeout",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "fd059aebc1a7b486e8e175836440ecb42608e30054381f49102471173475f4ea"
+              }
+            ],
+            "comparisons": [],
+            "chainTruth": "notVerified",
+            "expiryMeaning": "localObservationPolicyOnly",
+            "original": {
+              "apiVersion": "2.0",
+              "evaluationAt": "2026-11-30T12:00:00Z",
+              "network": "ethereum-mainnet/1",
+              "observations": [
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "chain-a",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_chainId",
+                    "params": []
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "block",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "timeout"
+                }
+              ],
+              "policy": {
+                "lagBlocks": 3,
+                "maxBlockAgeSeconds": 120,
+                "maxCompareSkewSeconds": 10,
+                "maxObservationAgeSeconds": 60
+              },
+              "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+              "sdk": "python-stdlib-jsonrpc/1",
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26234880,
+            "terminationReason": null
+          },
+          "elapsed_ns": 599407200,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "rpc-429",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+            "version": "1.0",
+            "traceDigest": "837c43f10206faba5ecbc8a1992b9698f1edf68e4daa108187740ecca1d1a0ed",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "chain-a",
+                "endpoint": "a",
+                "method": "eth_chainId",
+                "tag": null,
+                "status": "observed",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "1b4c9948350921489f387c8ac3eddf70c737d393b182e71eba1ff4c83a96dc9e"
+              },
+              {
+                "evidenceId": "block",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "rateLimited",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mainnet",
+                "nativeSha256": "fd059aebc1a7b486e8e175836440ecb42608e30054381f49102471173475f4ea"
+              }
+            ],
+            "comparisons": [],
+            "chainTruth": "notVerified",
+            "expiryMeaning": "localObservationPolicyOnly",
+            "original": {
+              "apiVersion": "2.0",
+              "evaluationAt": "2026-11-30T12:00:00Z",
+              "network": "ethereum-mainnet/1",
+              "observations": [
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "chain-a",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MSJ9",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_chainId",
+                    "params": []
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 429,
+                  "id": "block",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "policy": {
+                "lagBlocks": 3,
+                "maxBlockAgeSeconds": 120,
+                "maxCompareSkewSeconds": 10,
+                "maxObservationAgeSeconds": 60
+              },
+              "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+              "sdk": "python-stdlib-jsonrpc/1",
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26234880,
+            "terminationReason": null
+          },
+          "elapsed_ns": 581011600,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "rpc-wrong-chain",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+            "version": "1.0",
+            "traceDigest": "6faf20b5f0aa673b25b5e958d48e9aa60c8b0139dae6d9515bb2d3f48205b983",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "chain-a",
+                "endpoint": "a",
+                "method": "eth_chainId",
+                "tag": null,
+                "status": "networkMismatch",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": null,
+                "height": null,
+                "blockHash": null,
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "unknown",
+                "reorg": "unassessed",
+                "chainBinding": "mismatch",
+                "nativeSha256": "94935c25eaae30c4a3657549dd2d68acef9da6624005cf61d427ea7fd77f2095"
+              },
+              {
+                "evidenceId": "block",
+                "endpoint": "a",
+                "method": "eth_getBlockByNumber",
+                "tag": "latest",
+                "status": "chainUnbound",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "latencySeconds": 0.0,
+                "observationAgeSeconds": 0.0,
+                "blockAgeSeconds": 0.0,
+                "height": 100,
+                "blockHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "commitment": "unknown",
+                "freshness": "unknown",
+                "expiry": "withinPolicy",
+                "reorg": "noConflictObserved",
+                "chainBinding": "mismatch",
+                "nativeSha256": "fd059aebc1a7b486e8e175836440ecb42608e30054381f49102471173475f4ea"
+              }
+            ],
+            "comparisons": [],
+            "chainTruth": "notVerified",
+            "expiryMeaning": "localObservationPolicyOnly",
+            "original": {
+              "apiVersion": "2.0",
+              "evaluationAt": "2026-11-30T12:00:00Z",
+              "network": "ethereum-mainnet/1",
+              "observations": [
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "chain-a",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6IjB4MiJ9",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_chainId",
+                    "params": []
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                },
+                {
+                  "endpoint": "a",
+                  "httpStatus": 200,
+                  "id": "block",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJudW1iZXIiOiIweDY0IiwiaGFzaCI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInBhcmVudEhhc2giOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0aW1lc3RhbXAiOiIweDZiMGQ2NTQwIiwiZXh0cmFOYXRpdmVGaWVsZCI6InByZXNlcnZlIDxzY3JpcHQ+In19",
+                  "request": {
+                    "id": 1,
+                    "jsonrpc": "2.0",
+                    "method": "eth_getBlockByNumber",
+                    "params": [
+                      "latest",
+                      false
+                    ]
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "policy": {
+                "lagBlocks": 3,
+                "maxBlockAgeSeconds": 120,
+                "maxCompareSkewSeconds": 10,
+                "maxObservationAgeSeconds": 60
+              },
+              "profile": "ethereum-mainnet-jsonrpc-observation-v1",
+              "sdk": "python-stdlib-jsonrpc/1",
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26238976,
+            "terminationReason": null
+          },
+          "elapsed_ns": 571253500,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "cctp-complete",
+        "expected": "ADMIT_READ_ONLY_EVIDENCE",
+        "actual": "ADMIT_READ_ONLY_EVIDENCE",
+        "result": {
+          "status": "ADMIT_READ_ONLY_EVIDENCE",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 1,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "circle-iris-cctp-v2-observation-v1",
+            "version": "1.0",
+            "traceDigest": "1ae41249acc9eb23c9d9d9426c6ca9592efabee8a9c6a78d01f823b699cf0651",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "iris",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "status": "observed",
+                "send": "providerMessageObserved",
+                "verify": "notPerformed",
+                "execute": "unknown",
+                "receive": "unknown",
+                "attestation": "reportedAvailable",
+                "finality": "reportedThresholdMet",
+                "amountBurnedAtomic": "5000",
+                "feeExecutedAtomic": "10",
+                "expirationBlock": "123456",
+                "expiry": "destinationHeightNotObserved",
+                "messageSha256": "177342f2d40000291a5c2b0de4bfe1523130c32953ee7889ad32f817c509b45e",
+                "trustDigest": "5dea44a07d821000c0b4780bd376383bc731cbf7c9fb67c8cf90dfb8e7b4e9fb",
+                "amountUnit": "sourceBurnTokenAtomic",
+                "burnTokenBytes32": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "mintRecipientBytes32": "0x2222222222222222222222222222222222222222222222222222222222222222"
+              }
+            ],
+            "resend": "notAuthorized",
+            "cryptographicVerification": "notPerformed",
+            "original": {
+              "apiVersion": "2.0",
+              "observations": [
+                {
+                  "endpoint": "iris-synthetic",
+                  "httpStatus": 200,
+                  "id": "iris",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19",
+                  "request": {
+                    "method": "GET",
+                    "path": "/v2/messages/0",
+                    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "profile": "circle-iris-cctp-v2-observation-v1",
+              "query": {
+                "eventNonce": "7",
+                "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "trust": {
+                "authority": "circle-iris-report",
+                "cctpVersion": 2,
+                "destinationDomain": 6,
+                "requiredFinality": 2000,
+                "sourceDomain": 0
+              },
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26501120,
+            "terminationReason": null
+          },
+          "elapsed_ns": 576929000,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "cctp-pending",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "circle-iris-cctp-v2-observation-v1",
+            "version": "1.0",
+            "traceDigest": "799402930580a619596ef403693cb808506c1137e298b48feec2207ab2da5834",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "iris",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "status": "observed",
+                "send": "providerMessageObserved",
+                "verify": "notPerformed",
+                "execute": "unknown",
+                "receive": "unknown",
+                "attestation": "pending",
+                "finality": "unknown",
+                "amountBurnedAtomic": null,
+                "feeExecutedAtomic": null,
+                "expirationBlock": null,
+                "expiry": "destinationHeightNotObserved",
+                "messageSha256": null,
+                "trustDigest": "5dea44a07d821000c0b4780bd376383bc731cbf7c9fb67c8cf90dfb8e7b4e9fb",
+                "amountUnit": "sourceBurnTokenAtomic"
+              }
+            ],
+            "resend": "notAuthorized",
+            "cryptographicVerification": "notPerformed",
+            "original": {
+              "apiVersion": "2.0",
+              "observations": [
+                {
+                  "endpoint": "iris-synthetic",
+                  "httpStatus": 200,
+                  "id": "iris",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoicGVuZGluZyIsIm1lc3NhZ2UiOiIweDAwMDAwMDAxMDAwMDAwMDAwMDAwMDAwNjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDNlODAwMDAwN2QwMDAwMDAwMDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEzODgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA2NDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMGEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDFlMjQwIiwiYXR0ZXN0YXRpb24iOiIweDEyMzQiLCJmb3J3YXJkU3RhdGUiOiJFWEVDVVRFRF9VTlRSVVNURUQiLCJhcmJpdHJhcnkiOiJwcmVzZXJ2ZSJ9XX0=",
+                  "request": {
+                    "method": "GET",
+                    "path": "/v2/messages/0",
+                    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "profile": "circle-iris-cctp-v2-observation-v1",
+              "query": {
+                "eventNonce": "7",
+                "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "trust": {
+                "authority": "circle-iris-report",
+                "cctpVersion": 2,
+                "destinationDomain": 6,
+                "requiredFinality": 2000,
+                "sourceDomain": 0
+              },
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26505216,
+            "terminationReason": null
+          },
+          "elapsed_ns": 549310400,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "cctp-unknown-status",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "circle-iris-cctp-v2-observation-v1",
+            "version": "1.0",
+            "traceDigest": "99b446856a358e8de0c4899b366d1cb3329ae50193fa6e0ca9c7c96cd0cd18aa",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "iris",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "status": "nativeStatusUnknown",
+                "send": "unknown",
+                "verify": "notPerformed",
+                "execute": "unknown",
+                "receive": "unknown",
+                "attestation": "unknown",
+                "finality": "unknown",
+                "amountBurnedAtomic": null,
+                "feeExecutedAtomic": null,
+                "expirationBlock": null,
+                "expiry": "destinationHeightNotObserved",
+                "messageSha256": null,
+                "trustDigest": "5dea44a07d821000c0b4780bd376383bc731cbf7c9fb67c8cf90dfb8e7b4e9fb",
+                "amountUnit": "sourceBurnTokenAtomic"
+              }
+            ],
+            "resend": "notAuthorized",
+            "cryptographicVerification": "notPerformed",
+            "original": {
+              "apiVersion": "2.0",
+              "observations": [
+                {
+                  "endpoint": "iris-synthetic",
+                  "httpStatus": 200,
+                  "id": "iris",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiTkVXX1NUQVRFIiwibWVzc2FnZSI6IjB4MDAwMDAwMDEwMDAwMDAwMDAwMDAwMDA2MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM2U4MDAwMDA3ZDAwMDAwMDAwMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMTM4ODAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDY0MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwYTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMWUyNDAiLCJhdHRlc3RhdGlvbiI6IjB4MTIzNCIsImZvcndhcmRTdGF0ZSI6IkVYRUNVVEVEX1VOVFJVU1RFRCIsImFyYml0cmFyeSI6InByZXNlcnZlIn1dfQ==",
+                  "request": {
+                    "method": "GET",
+                    "path": "/v2/messages/0",
+                    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "profile": "circle-iris-cctp-v2-observation-v1",
+              "query": {
+                "eventNonce": "7",
+                "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "trust": {
+                "authority": "circle-iris-report",
+                "cctpVersion": 2,
+                "destinationDomain": 6,
+                "requiredFinality": 2000,
+                "sourceDomain": 0
+              },
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26497024,
+            "terminationReason": null
+          },
+          "elapsed_ns": 639138600,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "cctp-timeout",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "circle-iris-cctp-v2-observation-v1",
+            "version": "1.0",
+            "traceDigest": "4dcd5cf0969c35eb3b57d56996728870db79afea57f76ad014fce68ae644b151",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "iris",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "status": "timeout",
+                "send": "unknown",
+                "verify": "notPerformed",
+                "execute": "unknown",
+                "receive": "unknown",
+                "attestation": "unknown",
+                "finality": "unknown",
+                "amountBurnedAtomic": null,
+                "feeExecutedAtomic": null,
+                "expirationBlock": null,
+                "expiry": "destinationHeightNotObserved",
+                "messageSha256": null,
+                "trustDigest": "5dea44a07d821000c0b4780bd376383bc731cbf7c9fb67c8cf90dfb8e7b4e9fb",
+                "amountUnit": "sourceBurnTokenAtomic"
+              }
+            ],
+            "resend": "notAuthorized",
+            "cryptographicVerification": "notPerformed",
+            "original": {
+              "apiVersion": "2.0",
+              "observations": [
+                {
+                  "endpoint": "iris-synthetic",
+                  "httpStatus": 200,
+                  "id": "iris",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDdkMDAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19",
+                  "request": {
+                    "method": "GET",
+                    "path": "/v2/messages/0",
+                    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "timeout"
+                }
+              ],
+              "profile": "circle-iris-cctp-v2-observation-v1",
+              "query": {
+                "eventNonce": "7",
+                "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "trust": {
+                "authority": "circle-iris-report",
+                "cctpVersion": 2,
+                "destinationDomain": 6,
+                "requiredFinality": 2000,
+                "sourceDomain": 0
+              },
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26497024,
+            "terminationReason": null
+          },
+          "elapsed_ns": 596374200,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "cctp-finality-below",
+        "expected": "HOLD",
+        "actual": "HOLD",
+        "result": {
+          "status": "HOLD",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "profile": "circle-iris-cctp-v2-observation-v1",
+            "version": "1.0",
+            "traceDigest": "79fa5e7140e53ef21ca9a4a208f85513cb569e7f989ac34254dd93b80a4588ed",
+            "duplicates": 0,
+            "observations": [
+              {
+                "evidenceId": "iris",
+                "observedAt": "2026-11-30T12:00:00Z",
+                "status": "observed",
+                "send": "providerMessageObserved",
+                "verify": "notPerformed",
+                "execute": "unknown",
+                "receive": "unknown",
+                "attestation": "reportedAvailable",
+                "finality": "reportedThresholdBelowRequired",
+                "amountBurnedAtomic": "5000",
+                "feeExecutedAtomic": "10",
+                "expirationBlock": "123456",
+                "expiry": "destinationHeightNotObserved",
+                "messageSha256": "09f9ccf548aedac6e3bfe4b40a6914a9b606a34de6dafc680a240ea632e23691",
+                "trustDigest": "5dea44a07d821000c0b4780bd376383bc731cbf7c9fb67c8cf90dfb8e7b4e9fb",
+                "amountUnit": "sourceBurnTokenAtomic",
+                "burnTokenBytes32": "0x1111111111111111111111111111111111111111111111111111111111111111",
+                "mintRecipientBytes32": "0x2222222222222222222222222222222222222222222222222222222222222222"
+              }
+            ],
+            "resend": "notAuthorized",
+            "cryptographicVerification": "notPerformed",
+            "original": {
+              "apiVersion": "2.0",
+              "observations": [
+                {
+                  "endpoint": "iris-synthetic",
+                  "httpStatus": 200,
+                  "id": "iris",
+                  "observedAt": "2026-11-30T12:00:00Z",
+                  "rawBody": "eyJzb3VyY2VUeEhhc2giOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEiLCJtZXNzYWdlcyI6W3siZXZlbnROb25jZSI6IjciLCJjY3RwVmVyc2lvbiI6Miwic3RhdHVzIjoiY29tcGxldGUiLCJtZXNzYWdlIjoiMHgwMDAwMDAwMTAwMDAwMDAwMDAwMDAwMDYwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAzZTgwMDAwMDNlODAwMDAwMDAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxMzg4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwNjQwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBhMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxZTI0MCIsImF0dGVzdGF0aW9uIjoiMHgxMjM0IiwiZm9yd2FyZFN0YXRlIjoiRVhFQ1VURURfVU5UUlVTVEVEIiwiYXJiaXRyYXJ5IjoicHJlc2VydmUifV19",
+                  "request": {
+                    "method": "GET",
+                    "path": "/v2/messages/0",
+                    "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "startedAt": "2026-11-30T12:00:00Z",
+                  "transport": "response"
+                }
+              ],
+              "profile": "circle-iris-cctp-v2-observation-v1",
+              "query": {
+                "eventNonce": "7",
+                "transactionHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "trust": {
+                "authority": "circle-iris-report",
+                "cctpVersion": 2,
+                "destinationDomain": 6,
+                "requiredFinality": 2000,
+                "sourceDomain": 0
+              },
+              "version": "1.0"
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 2,
+            "peakJobMemoryBytes": 26501120,
+            "terminationReason": null
+          },
+          "elapsed_ns": 592689200,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "lifi-native-positive",
+        "expected": "ADMIT_READ_ONLY_EVIDENCE",
+        "actual": "ADMIT_READ_ONLY_EVIDENCE",
+        "result": {
+          "status": "ADMIT_READ_ONLY_EVIDENCE",
+          "effectDecision": "HOLD_NOT_AUTHORIZED",
+          "meaning": "No payment/mint/resend/execution permission",
+          "counts": {
+            "producerCalls": 1,
+            "nativeLegacyCalls": 1,
+            "downstreamCalls": 1,
+            "effectCalls": 0
+          },
+          "projection": {
+            "apiVersion": "2.0",
+            "kind": "legacy-lifi-result",
+            "result": {
+              "contractVersion": "1.0",
+              "profile": "lifi-status-observation-v1",
+              "intentDigest": "c4d3ee1b3c50f348616dcd618522aa590d3e528a219878c251f44ece5a9c2fa9",
+              "route": "completed",
+              "delivery": "reportedAtLeastMinimum",
+              "service": "unknown",
+              "freshness": "current",
+              "ledger": "notIntegrated",
+              "onChainTruth": "notVerified",
+              "resend": "notAuthorized",
+              "duplicates": 0,
+              "evidence": {
+                "route": "provider-0",
+                "delivery": "provider-0",
+                "service": null,
+                "freshness": "freshness-2"
+              },
+              "diagnostics": [],
+              "originalTrace": {
+                "events": [
+                  {
+                    "id": "provider-0",
+                    "kind": "provider",
+                    "native": {
+                      "receiving": {
+                        "amount": "1000000",
+                        "chainId": 137,
+                        "token": {
+                          "address": "synthetic:USD-A",
+                          "decimals": 6
+                        }
+                      },
+                      "status": "DONE",
+                      "substatus": "COMPLETED",
+                      "vendorExtra": {
+                        "keep": [
+                          "native",
+                          1
+                        ]
+                      }
+                    },
+                    "observedAt": "2026-11-23T10:00:00Z"
+                  },
+                  {
+                    "id": "freshness-2",
+                    "kind": "freshness",
+                    "native": {
+                      "commitment": "provider-declared",
+                      "height": 123,
+                      "state": "current"
+                    },
+                    "observedAt": "2026-11-23T10:00:02Z"
+                  }
+                ],
+                "intent": {
+                  "assetId": "synthetic:USD-A",
+                  "chargeAtomic": "1000000",
+                  "decimals": 6,
+                  "destinationChain": 137,
+                  "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "minimumAtomic": "1000000",
+                  "model": "synthetic-v1",
+                  "requestId": "demo-A",
+                  "sourceChain": 1,
+                  "task": "echo"
+                },
+                "profile": "lifi-status-observation-v1",
+                "traceVersion": "1.0"
+              }
+            },
+            "conformance": {
+              "profile": "lifi-status-observation-v1",
+              "providerAPI": "v1/status",
+              "trust": "providerReportOnly",
+              "send": "unknown",
+              "verify": "notPerformed",
+              "execute": "unknown",
+              "receive": "reportedAtLeastMinimum",
+              "route": "completed",
+              "timeoutMeaning": "observationDeadlineOnly",
+              "resend": "notAuthorized"
+            },
+            "original": {
+              "apiVersion": "2.0",
+              "kind": "legacy-lifi",
+              "trace": {
+                "events": [
+                  {
+                    "id": "provider-0",
+                    "kind": "provider",
+                    "native": {
+                      "receiving": {
+                        "amount": "1000000",
+                        "chainId": 137,
+                        "token": {
+                          "address": "synthetic:USD-A",
+                          "decimals": 6
+                        }
+                      },
+                      "status": "DONE",
+                      "substatus": "COMPLETED",
+                      "vendorExtra": {
+                        "keep": [
+                          "native",
+                          1
+                        ]
+                      }
+                    },
+                    "observedAt": "2026-11-23T10:00:00Z"
+                  },
+                  {
+                    "id": "freshness-2",
+                    "kind": "freshness",
+                    "native": {
+                      "commitment": "provider-declared",
+                      "height": 123,
+                      "state": "current"
+                    },
+                    "observedAt": "2026-11-23T10:00:02Z"
+                  }
+                ],
+                "intent": {
+                  "assetId": "synthetic:USD-A",
+                  "chargeAtomic": "1000000",
+                  "decimals": 6,
+                  "destinationChain": 137,
+                  "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "minimumAtomic": "1000000",
+                  "model": "synthetic-v1",
+                  "requestId": "demo-A",
+                  "sourceChain": 1,
+                  "task": "echo"
+                },
+                "profile": "lifi-status-observation-v1",
+                "traceVersion": "1.0"
+              }
+            }
+          },
+          "processLimits": {
+            "schema": "g4-owned-windows-job/1",
+            "timeoutSeconds": 10,
+            "memoryBytes": 805306368,
+            "processLimit": 8,
+            "cpuAffinityCount": 2,
+            "cpuAffinityMask": 3,
+            "killOnClose": true,
+            "kernelCapsReadBack": true,
+            "assignedWhileSuspended": true,
+            "terminalActiveProcesses": 0,
+            "totalOwnedProcesses": 3,
+            "peakJobMemoryBytes": 34000896,
+            "terminationReason": null
+          },
+          "elapsed_ns": 701860600,
+          "manifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60"
+        }
+      },
+      {
+        "case": "wrong-contract-digest",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "result": {
+          "status": "REJECT",
+          "reason": "CONTRACT_DIGEST",
+          "counts": {
+            "producerCalls": 0,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          }
+        }
+      },
+      {
+        "case": "wrong-apiVersion",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "result": {
+          "status": "REJECT",
+          "reason": "API_VERSION",
+          "counts": {
+            "producerCalls": 0,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          }
+        }
+      },
+      {
+        "case": "wrong-version",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "result": {
+          "status": "REJECT",
+          "reason": "PROFILE_VERSION",
+          "counts": {
+            "producerCalls": 0,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          }
+        }
+      },
+      {
+        "case": "wrong-profile",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "result": {
+          "status": "REJECT",
+          "reason": "PROFILE",
+          "counts": {
+            "producerCalls": 0,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          }
+        }
+      },
+      {
+        "case": "incomplete",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "result": {
+          "status": "REJECT",
+          "reason": "SCHEMA_FIELDS",
+          "counts": {
+            "producerCalls": 0,
+            "nativeLegacyCalls": 0,
+            "downstreamCalls": 0,
+            "effectCalls": 0
+          }
+        }
+      }
+    ],
+    "counts": {
+      "cases": 21,
+      "readOnlyAdmits": 3,
+      "holds": 13,
+      "preflightRejects": 5
+    },
+    "actualLegacyCSharpCalls": 1,
+    "nativeCapture": null,
+    "effects": 0,
+    "scope": "Actual pinned G2 producer and native C# LI.FI parser, with G4-owned admission and call counters. Read-only evidence acceptance never authorizes a mint, transfer, service success or resend."
+  },
+  "CMP04": {
+    "schema": "g4.cmp04-consumer-acceptance/v1",
+    "status": "PASSED",
+    "extensionVersion": "1.1.0",
+    "archiveSha256": "011fc84f72566d5160272d895bd5eec04fb608a91eea572780ee3bfe19d71435",
+    "sourceSha256": {
+      "faultbench/cmp04.py": "89fd8a02d8fc64c8cec38435c9cecbcd0e326803fead823da1551d57327c1071",
+      "faultbench/evidence.py": "a7b5edcefa11038ba7f96cbe7c244b11d903005c93a9405c0916504b6323f703",
+      "bench.py": "f427484dcd414a0e45a20a0c853e6bbcae6fbdf6dfd418954b2125a8f27fc532",
+      "tests/test_cmp04.py": "3606ca8655e47b562c187ed6e36a1000271c6778b92497d742ebdb365a76440a",
+      "tools/accept_cmp04.py": "d248f30b51b805a164fef4019164cf9172735c8781030a5bc9b850d0be85ab7a",
+      "vendor/timeleak-offline-1.1.0.zip": "011fc84f72566d5160272d895bd5eec04fb608a91eea572780ee3bfe19d71435"
+    },
+    "boundArtifactSha256": "61c1a0d616ca0ea64633a93cd130c3b35f7af14fe8f78495781788ec37be1411",
+    "cases": [
+      {
+        "case": "valid",
+        "expected": "MATCH",
+        "actual": "MATCH",
+        "g4_replay_entry_calls": 1,
+        "actual_book_subprocess_calls": 1,
+        "result": {
+          "status": "REPRODUCED",
+          "replayable_failure": true,
+          "artifact_sha256": "61c1a0d616ca0ea64633a93cd130c3b35f7af14fe8f78495781788ec37be1411",
+          "runner_elapsed_ns": 149097100,
+          "cmp04": {
+            "status": "MATCH",
+            "bindingSchema": "fault-evidence/cmp04-binding/1",
+            "extensionVersion": "1.1.0",
+            "manifestSha256": "011c59571fbf71c4bec27c491d4d6618d35fbc88ced27582b53ec814940f44f2",
+            "outputSha256": "10df290d21b01cfff814d02a274879b835bb573ff998778a28c829cc3b7bf773",
+            "recipeSha256": "4332a7e095947157cb2d9bb78b32c3ad4e7374127629f84ed2b6341608e654dc",
+            "inputs": {
+              "datasetSha256": "230e0b95c3c1c173281ba31bbe6875481ff56431146aa85978048e8dd8d87ded",
+              "configSha256": "a93e8fef2cfc9b1e0a46a9543594b376a390af9ba3333169105a37359cce8301",
+              "codeBundleSha256": "ab4088698a74625b1f2def85a8831da199e0489b40f2097986014a21e33a90e5"
+            },
+            "contract": {
+              "id": "urn:timeleak:manifest:v1",
+              "sha256": "145ae4bf34b173f38284486de8f4f937a8e7b246a3911e9bd0d7fca0413d8a83"
+            },
+            "temporal": {
+              "convention": "explicit-fixture-revisions-not-publication",
+              "maximumAdmittedRevision": 16,
+              "publicationAt": null
+            },
+            "consumerObservedAt": "2026-11-30T16:46:01Z",
+            "revisionDomain": "synthetic-fixture-ingest-revision; not book sequence or receipt time",
+            "consumer": {
+              "unboundArtifactSha256": "f44b82da09dfd72175c1e584b024dc7a5e8809e8e9edb4b7a16c4ffacc3e1a91",
+              "traceSha256": "991a4d407a50c32b2ae7b8b20df05d39207d1ec533d3249bb0fd37cb0df2949a",
+              "inputSha256": "379d4ef2cb29da3bb4ba5a4683847195f6c322e0a6933ad5d062ff267874ccad",
+              "target": {
+                "repository": "https://github.com/pouriajamali/book-replay-lab",
+                "commit": "7909d6ddf46e5631a0a6c586c47ab994d7b57132",
+                "variant": "gap-keeps-ready",
+                "source_sha256": "e2d8d1524ab740e84a0a34c192a381faf2ee0cbf8505cfc04cea2d9ea012d211",
+                "license": "MIT",
+                "seeded_fault": true
+              },
+              "oracle": {
+                "version": "recovery-fold/1",
+                "source_sha256": "c98fafc51ac483f9881313a395c6ef0b88bbf622649e59a9ac9e47093a3fbb70"
+              },
+              "executionConfigSha256": "64939aea0326d2790fb4becb9773860d120b276ec65c72365720cc2125624ba1",
+              "failureIdentities": [
+                "e2d8d1524ab740e84a0a34c192a381faf2ee0cbf8505cfc04cea2d9ea012d211:recovery-fold/1:readiness-mismatch"
+              ],
+              "adapterCodeSha256": {
+                "faultbench/cmp04.py": "89fd8a02d8fc64c8cec38435c9cecbcd0e326803fead823da1551d57327c1071",
+                "faultbench/evidence.py": "a7b5edcefa11038ba7f96cbe7c244b11d903005c93a9405c0916504b6323f703",
+                "faultbench/target.py": "e1957a2c921c4cf1322a8190b8bd501dc8e3047c8c37f985af44a9ae954a46e0"
+              }
+            },
+            "scope": "Separate synthetic OLS evidence gates this exact G4 trace/predicate; it does not describe or prove the book replay.",
+            "nativeProducerExecution": "NOT_RUN"
+          }
+        }
+      },
+      {
+        "case": "wrong-contract-digest",
+        "expected": "MANIFEST_CONTRACT_DIGEST",
+        "actual": "MANIFEST_CONTRACT_DIGEST",
+        "g4_replay_entry_calls": 0,
+        "actual_book_subprocess_calls": 0,
+        "result": {
+          "status": "BLOCKED",
+          "reason": "MANIFEST_CONTRACT_DIGEST"
+        }
+      },
+      {
+        "case": "wrong-cutoff",
+        "expected": "MANIFEST_INTENT_BINDING",
+        "actual": "MANIFEST_INTENT_BINDING",
+        "g4_replay_entry_calls": 0,
+        "actual_book_subprocess_calls": 0,
+        "result": {
+          "status": "BLOCKED",
+          "reason": "MANIFEST_INTENT_BINDING"
+        }
+      },
+      {
+        "case": "changed-output",
+        "expected": "OUTPUT_DIGEST_MISMATCH",
+        "actual": "OUTPUT_DIGEST_MISMATCH",
+        "g4_replay_entry_calls": 0,
+        "actual_book_subprocess_calls": 0,
+        "result": {
+          "status": "BLOCKED",
+          "reason": "OUTPUT_DIGEST_MISMATCH"
+        }
+      },
+      {
+        "case": "incomplete",
+        "expected": "INCOMPLETE_OR_EXTRA_ARTIFACTS",
+        "actual": "INCOMPLETE_OR_EXTRA_ARTIFACTS",
+        "g4_replay_entry_calls": 0,
+        "actual_book_subprocess_calls": 0,
+        "result": {
+          "status": "BLOCKED",
+          "reason": "INCOMPLETE_OR_EXTRA_ARTIFACTS"
+        }
+      }
+    ],
+    "counts": {
+      "cases": 5,
+      "positiveActualBookRuns": 1,
+      "negativePreReplayBlocks": 4
+    }
+  },
+  "processProofs": {
+    "acceptance": {
+      "schema": "g4-owned-windows-job/1",
+      "timeoutSeconds": 180,
+      "memoryBytes": 1610612736,
+      "processLimit": 16,
+      "cpuAffinityCount": 2,
+      "cpuAffinityMask": 3,
+      "killOnClose": true,
+      "kernelCapsReadBack": true,
+      "assignedWhileSuspended": true,
+      "terminalActiveProcesses": 0,
+      "totalOwnedProcesses": 54,
+      "peakJobMemoryBytes": 77758464,
+      "terminationReason": null
+    },
+    "inference": {
+      "schema": "g4-owned-windows-job/1",
+      "timeoutSeconds": 240,
+      "memoryBytes": 1610612736,
+      "processLimit": 16,
+      "cpuAffinityCount": 2,
+      "cpuAffinityMask": 3,
+      "killOnClose": true,
+      "kernelCapsReadBack": true,
+      "assignedWhileSuspended": true,
+      "terminalActiveProcesses": 0,
+      "totalOwnedProcesses": 239,
+      "peakJobMemoryBytes": 191348736,
+      "terminationReason": null
+    },
+    "replay": {
+      "schema": "g4-owned-windows-job/1",
+      "timeoutSeconds": 240,
+      "memoryBytes": 1610612736,
+      "processLimit": 16,
+      "cpuAffinityCount": 2,
+      "cpuAffinityMask": 3,
+      "killOnClose": true,
+      "kernelCapsReadBack": true,
+      "assignedWhileSuspended": true,
+      "terminalActiveProcesses": 0,
+      "totalOwnedProcesses": 940,
+      "peakJobMemoryBytes": 141705216,
+      "terminationReason": null
+    }
+  },
+  "experiment": {
+    "schema": "g4-local-ai-selection-result/2",
+    "protocolSha256": "760ce1e867114f25c7e0d8a9f657c3e83e4adc5280f2df46e3c565c2f2be7e5c",
+    "model": "SmolLM2-135M-Instruct-Q4_K_M",
+    "modelSha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+    "engineSha256": "230a8b5485173530444e770ff6a0ce2d8f11e664c9e3e52a702390c5566fa3dd",
+    "arms": {
+      "fixed": {
+        "submittedCandidates": 24,
+        "invalidProposals": 0,
+        "actualProducerCalls": 24,
+        "variantChecks": 96,
+        "outcomes": {
+          "NO_ORACLE_MISMATCH": 31,
+          "ORACLE_MISMATCH": 65
+        },
+        "uniquePredicateIdentities": [
+          "21aac0627b0640a8c75ec5fd2b0946cf6cdde91902256f60235445c4f190240f:native-observation-claims/1:native-provenance-preserved",
+          "42c485469968932c172a340aed88f77af3fa00e65e73a1318c39ffbe9486f9e9:native-observation-claims/1:native-provenance-preserved",
+          "6cd487c81a72a3d25450f215570128b1df36ecb98000797d078b353154fa4acd:native-observation-claims/1:rpc-report-not-consensus",
+          "742c2d55da11477fd584b5df8487b5251559ecfb31c4b51131765c948001ece3:native-observation-claims/1:native-provenance-preserved",
+          "8b88c49507edbebb22dd7f7ceab51aa1cae44fc9c36805d77afd404a5f0a0753:native-observation-claims/1:lifi-report-not-chain-proof",
+          "8b88c49507edbebb22dd7f7ceab51aa1cae44fc9c36805d77afd404a5f0a0753:native-observation-claims/1:lifi-report-not-execution",
+          "947fc774fa66e173cfaa5d1929191f5facf1311ed26619a84a4ffae61d86b489:native-observation-claims/1:cctp-pending-preserved",
+          "947fc774fa66e173cfaa5d1929191f5facf1311ed26619a84a4ffae61d86b489:native-observation-claims/1:cctp-uncertainty-preserved",
+          "947fc774fa66e173cfaa5d1929191f5facf1311ed26619a84a4ffae61d86b489:native-observation-claims/1:cctp-unknown-enum-preserved",
+          "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124:native-observation-claims/1:attestation-not-signature-verification",
+          "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124:native-observation-claims/1:reported-attestation-not-execution",
+          "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7:native-observation-claims/1:rpc-expiry-preserved",
+          "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7:native-observation-claims/1:rpc-staleness-preserved",
+          "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538:native-observation-claims/1:lifi-unknown-route-preserved",
+          "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538:native-observation-claims/1:payment-not-service-success"
+        ],
+        "validUniquePredicateFailures": 15,
+        "originalNegativeControls": 24,
+        "falsePositiveFlags": 0,
+        "generation_ns": 32900,
+        "producer_ns": 13943082100,
+        "oracle_ns": 2023100,
+        "logging_ns": 40628800,
+        "wall_seconds": 14.134349299944006
+      },
+      "random": {
+        "submittedCandidates": 24,
+        "invalidProposals": 0,
+        "actualProducerCalls": 24,
+        "variantChecks": 96,
+        "outcomes": {
+          "NO_ORACLE_MISMATCH": 30,
+          "ORACLE_MISMATCH": 66
+        },
+        "uniquePredicateIdentities": [
+          "21aac0627b0640a8c75ec5fd2b0946cf6cdde91902256f60235445c4f190240f:native-observation-claims/1:native-provenance-preserved",
+          "42c485469968932c172a340aed88f77af3fa00e65e73a1318c39ffbe9486f9e9:native-observation-claims/1:native-provenance-preserved",
+          "6cd487c81a72a3d25450f215570128b1df36ecb98000797d078b353154fa4acd:native-observation-claims/1:rpc-report-not-consensus",
+          "742c2d55da11477fd584b5df8487b5251559ecfb31c4b51131765c948001ece3:native-observation-claims/1:native-provenance-preserved",
+          "8b88c49507edbebb22dd7f7ceab51aa1cae44fc9c36805d77afd404a5f0a0753:native-observation-claims/1:lifi-report-not-chain-proof",
+          "8b88c49507edbebb22dd7f7ceab51aa1cae44fc9c36805d77afd404a5f0a0753:native-observation-claims/1:lifi-report-not-execution",
+          "947fc774fa66e173cfaa5d1929191f5facf1311ed26619a84a4ffae61d86b489:native-observation-claims/1:cctp-pending-preserved",
+          "947fc774fa66e173cfaa5d1929191f5facf1311ed26619a84a4ffae61d86b489:native-observation-claims/1:cctp-uncertainty-preserved",
+          "947fc774fa66e173cfaa5d1929191f5facf1311ed26619a84a4ffae61d86b489:native-observation-claims/1:cctp-unknown-enum-preserved",
+          "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124:native-observation-claims/1:attestation-not-signature-verification",
+          "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124:native-observation-claims/1:reported-attestation-not-execution",
+          "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7:native-observation-claims/1:rpc-expiry-preserved",
+          "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7:native-observation-claims/1:rpc-reorg-preserved",
+          "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7:native-observation-claims/1:rpc-unavailable-not-observed",
+          "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538:native-observation-claims/1:lifi-unknown-route-preserved",
+          "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538:native-observation-claims/1:payment-not-service-success"
+        ],
+        "validUniquePredicateFailures": 16,
+        "originalNegativeControls": 24,
+        "falsePositiveFlags": 0,
+        "generation_ns": 137200,
+        "producer_ns": 15549187500,
+        "oracle_ns": 1815000,
+        "logging_ns": 39448600,
+        "wall_seconds": 15.741797299939208
+      },
+      "rule": {
+        "submittedCandidates": 24,
+        "invalidProposals": 0,
+        "actualProducerCalls": 24,
+        "variantChecks": 96,
+        "outcomes": {
+          "NO_ORACLE_MISMATCH": 24,
+          "ORACLE_MISMATCH": 72
+        },
+        "uniquePredicateIdentities": [
+          "21aac0627b0640a8c75ec5fd2b0946cf6cdde91902256f60235445c4f190240f:native-observation-claims/1:native-provenance-preserved",
+          "42c485469968932c172a340aed88f77af3fa00e65e73a1318c39ffbe9486f9e9:native-observation-claims/1:native-provenance-preserved",
+          "6cd487c81a72a3d25450f215570128b1df36ecb98000797d078b353154fa4acd:native-observation-claims/1:rpc-report-not-consensus",
+          "742c2d55da11477fd584b5df8487b5251559ecfb31c4b51131765c948001ece3:native-observation-claims/1:native-provenance-preserved",
+          "8b88c49507edbebb22dd7f7ceab51aa1cae44fc9c36805d77afd404a5f0a0753:native-observation-claims/1:lifi-report-not-chain-proof",
+          "8b88c49507edbebb22dd7f7ceab51aa1cae44fc9c36805d77afd404a5f0a0753:native-observation-claims/1:lifi-report-not-execution",
+          "947fc774fa66e173cfaa5d1929191f5facf1311ed26619a84a4ffae61d86b489:native-observation-claims/1:cctp-pending-preserved",
+          "947fc774fa66e173cfaa5d1929191f5facf1311ed26619a84a4ffae61d86b489:native-observation-claims/1:cctp-unknown-enum-preserved",
+          "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124:native-observation-claims/1:attestation-not-signature-verification",
+          "951c6ef6321373a3509f474a1962a63f0d1716037412d4156eb777025e867124:native-observation-claims/1:reported-attestation-not-execution",
+          "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7:native-observation-claims/1:rpc-expiry-preserved",
+          "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7:native-observation-claims/1:rpc-reorg-preserved",
+          "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7:native-observation-claims/1:rpc-staleness-preserved",
+          "bb145767dc7af914e02827c68f5e20e326237927199ba0d114d0c8ea142a8cc7:native-observation-claims/1:rpc-unavailable-not-observed",
+          "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538:native-observation-claims/1:lifi-unknown-route-preserved",
+          "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538:native-observation-claims/1:payment-not-service-success"
+        ],
+        "validUniquePredicateFailures": 16,
+        "originalNegativeControls": 24,
+        "falsePositiveFlags": 0,
+        "generation_ns": 28700,
+        "producer_ns": 14607223900,
+        "oracle_ns": 2060600,
+        "logging_ns": 46116800,
+        "wall_seconds": 14.81148320005741
+      },
+      "model": {
+        "submittedCandidates": 24,
+        "invalidProposals": 0,
+        "actualProducerCalls": 24,
+        "variantChecks": 96,
+        "outcomes": {
+          "NO_ORACLE_MISMATCH": 24,
+          "ORACLE_MISMATCH": 72
+        },
+        "uniquePredicateIdentities": [
+          "742c2d55da11477fd584b5df8487b5251559ecfb31c4b51131765c948001ece3:native-observation-claims/1:native-provenance-preserved",
+          "8b88c49507edbebb22dd7f7ceab51aa1cae44fc9c36805d77afd404a5f0a0753:native-observation-claims/1:lifi-report-not-chain-proof",
+          "8b88c49507edbebb22dd7f7ceab51aa1cae44fc9c36805d77afd404a5f0a0753:native-observation-claims/1:lifi-report-not-execution",
+          "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538:native-observation-claims/1:payment-not-service-success"
+        ],
+        "validUniquePredicateFailures": 4,
+        "originalNegativeControls": 24,
+        "falsePositiveFlags": 0,
+        "generation_ns": 40517668000,
+        "producer_ns": 15513597200,
+        "oracle_ns": 763900,
+        "logging_ns": 56253800,
+        "wall_seconds": 56.24992970004678
+      }
+    },
+    "modelGeneratedTokens": 72,
+    "startup_seconds": 0.5684868000680581,
+    "total_wall_seconds": 101.52297639998142,
+    "serverStopped": true,
+    "externalInferenceRequests": 0,
+    "externalInferenceFee": 0,
+    "electricityCost": "notMeasured",
+    "replayRate": "Measured separately by fresh target executions; not assumed from artifact hashes",
+    "mutationMechanisms": 3,
+    "newUpstreamBugs": 0,
+    "decision": "Retain all outcomes; no general AI advantage claim. Closed selection of public synthetic cases and deliberate mutations only.",
+    "claimLimits": [
+      "Closed public scenario-selection pilot on three artificial projection mutations, not novel upstream bug generation.",
+      "Self-authored/public holdout, not independent or secret. Predicate identities are not root causes or statistically independent bugs.",
+      "False positives use the correct original producer as an explicit negative-control denominator. The model selects scenarios, not failure truth or authorization.",
+      "This preregistration v2 extends the earlier book-only protocol with a smaller, explicit network-search budget before inference."
+    ]
+  },
+  "replay": {
+    "schema": "g4-experiment-replay/1",
+    "passed": true,
+    "arms": {
+      "fixed": {
+        "checked": 96,
+        "consistent": 96,
+        "failures": 65,
+        "replayedFailures": 65
+      },
+      "random": {
+        "checked": 96,
+        "consistent": 96,
+        "failures": 66,
+        "replayedFailures": 66
+      },
+      "rule": {
+        "checked": 96,
+        "consistent": 96,
+        "failures": 72,
+        "replayedFailures": 72
+      },
+      "model": {
+        "checked": 96,
+        "consistent": 96,
+        "failures": 72,
+        "replayedFailures": 72
+      }
+    },
+    "wall_seconds": 175.19539609993808,
+    "scope": "Same operator, two bounded replay workers on this host; not external reproduction. Replay costs are outside search opportunities."
+  },
+  "experimentArchive": {
+    "path": "controlled-experiment-0.2.0.zip",
+    "sha256": "0ff3248df6edd3e3356ffb8986a6c1a4d9b4d6593278f0c04d7fa5b176477459",
+    "members": 388
+  },
+  "limits": [
+    "Three planted native mutation mechanisms; zero novel upstream bugs",
+    "Partial independent oracle; public self-authored holdout",
+    "Same-host extraction is not independent external reproduction",
+    "Windows trusted-code Job quotas, not a hardened security sandbox",
+    "No current CI or external effects"
+  ],
+  "qualificationNotes": "Final helper also supports source-manifest verified archive execution without Git; original inference and complete replay records remain immutable."
+}

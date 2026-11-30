@@ -1,65 +1,19 @@
-# Complement consumer boundaries
+# Complement consumption — 0.2.0
 
-These are shared inputs owned by their source projects, not extra services or
-new implementations within this benchmark. They remain part of the full
-roadmap; no one-to-one reassignment or automatic protocol coverage is implied.
+G2 owns CMP-01/03; G1 owns CMP-04. G4 owns its adapters/evidence, not the producers or separate complement repositories.
 
-## CMP-01 and CMP-03, owned by Settlement Trace Explorer
+| Complement | Actual G4 route | Meaning |
+| --- | --- | --- |
+| CMP-01 | consume → pinned Python producer → RPC native projection → G4 admission/oracle | Provider-reported freshness/reorg/availability; no consensus guarantee |
+| CMP-03 | Unified API; CCTP Python and LI.FI real dotnet TraceCli.dll replay-stdin | Reported status/threshold/attestation; no verified signature/execute/mint/receive |
+| CMP-04 | evidence.replay_record → cmp04.require_match → make_record/execute | Typed OLS evidence bound to exact book artifact/trace/predicate |
 
-The public owner contract and synthetic cases were inspected at
-[`6cba2ce35c2b496113684ff39603313923bb39aa`](https://github.com/pouriajamali/settlement-trace-explorer/tree/6cba2ce35c2b496113684ff39603313923bb39aa).
-[Contract v1](https://github.com/pouriajamali/settlement-trace-explorer/blob/6cba2ce35c2b496113684ff39603313923bb39aa/docs/contract-v1.md)
-uses `traceVersion=1.0`, `profile=lifi-status-observation-v1`.
-The corpus blob is `0ed575335dc12606019733f4052543f98ad746b0` (49 cases).
-Nine relevant fixture bodies were examined: six freshness declarations,
-unknown route enum, not-found and timeout without observation.
+G2 public commit: `5a37c19f0338190fedb4690d9bc90519b88e72cd`, API 2.0/profile 1.0. Contract ZIP SHA-256: `6f3d23265841bbf3aa8b88a328b0e527a058396ee7bc8ef6020685047bd9ab6a`; manifest: `fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60`. Full licensed source ZIP and native closure are checked by g2_assets.py and vendor/g2-native/pins.json. No fake-only compatibility substitute or new network requests.
 
-Preserve native fields, observation time, asset/decimals and unknown values.
-Freshness is a **declaration** in this profile; it does not verify reorgs,
-native finality or a second endpoint. `onChainTruth=notVerified`,
-`ledger=notIntegrated`, `resend=notAuthorized` remain explicit.
-One LI.FI observation profile is not an implementation of
-CCTP/CCIP/IBC/LayerZero/Wormhole/Hyperlane.
+Tests compare 43 native literal cases and 49 LI.FI vectors: 48 actually execute C#, unknown-profile rejects first. G4's independent partial oracle checks provenance/uncertainty/forbidden truth upgrades, not every producer field; the producer's literal expected fixtures provide separate conformance evidence.
 
-The currently qualified G4 target is a synthetic book recovery runner.
-Network JSON observations are outside its oracle domain. They have not been
-silently converted into book events, executed as code or called passing
-network-target integration. A future network target needs an independent
-predicate and adapter qualification using the exact owner version.
+tools/accept_all.py records expected/actual and call counts for 21 native cases: 3 read-only admits (analysis 1 each), 13 HOLDs (analysis 0), 5 preflight rejects (producer 0), effects 0 throughout. HOLD covers stale/expired, reorg/regression/parent mismatch, missing/unknown block, timeout/429/wrong chain, pending/unknown/timeout/low-threshold CCTP. Wrong digest/API/profile/version or missing observation container rejects. Deeper invalid input may enter the parser, then reject before analysis. Runtime problems HOLD as harness errors, never become bug discoveries.
 
-## CMP-04, owned by Point-in-Time Reference Lab — local update 26 November
+Original raw/native content and native uint256 string units remain intact. ADMIT_READ_ONLY_EVIDENCE permits analysis only; effectDecision always HOLD_NOT_AUTHORIZED. A report's finality/status is not chain truth. G2's exact historical 8-read RPC capture was replayed locally: comparison UNKNOWN/HOLD. Raw external capture is not bundled; this proves no current availability or ranking.
 
-The original 23 November inspection found a draft without an implemented
-evaluation-manifest version. That absence is superseded for this local consumer
-lane by G1's TimeLeak 1.1.0 handoff and valid/invalid fixtures. The original
-historical phase reports remain unchanged. An existing release-source inventory
-alone still does not establish an evaluation recipe; the G4 `failure-artifact/1`
-envelope is not relabelled a G1 contract.
-
-The CMP-04 portion is now **locally consumed in G4's evidence/replay code**:
-the owner-issued recipe and manifest schema hashes, full recipe/data/code/config/
-cutoff/output closure and exact trace/predicate linkage are checked before replay.
-[Consumer checks and commands](CMP04-CONSUMER.md) document all five required cases.
-This is a local owner-issued handoff, not a public G1 release or whole-P3 pass.
-The required fields remain an explicit recipe, source/license statement, schema,
-revision/cutoff and publication/observation distinction; input/code/config
-digests; environment/seed/tolerance and mismatch/incomplete-artifact handling.
-No live G1 service is required. Native source fields and unknowns survive
-the binding. CMP-01/03 network-adapter qualification remains incomplete; neither
-the synthetic OLS payload nor the book trace is passed off as a network scenario.
-
-## Full complement phase gates retained
-
-| Phase | CMP-01 | CMP-03 | CMP-04 |
-| --- | --- | --- | --- |
-| P0 | Native profile, units, truth/observation and finality/expiry | Route/version/trust and native stages | Recipe/cutoff/revision and publication versus observation |
-| P1 | Valid/missing/lagged/expired/unknown expected fixtures | Native/unknown state expected fixtures | Input/code/config changes with independent expected mismatch |
-| P2 | Payload/time-preserving offline recorder/replay | First adapter, evidence-bound claims | Reproduce output or explicit mismatch reason |
-| P3 | Endpoint observation-time/height comparison contract | Independent second profile; qualified G4/G6 consumption | G4/G5 validate owner version/digests without live service |
-| P4 | Costed AI triage versus rule, false alarms/misses | Valid new scenarios versus fixed method at equal budget | Fixed temporal split/budget; no post-hoc test selection |
-| P5 | Known reorg/stale/rate-limit/no-response cases | Delayed/duplicate/timeout/proof/finality/retry | Environment/seed/tolerance/incomplete-artifact boundaries |
-| P6 | Demand-led versioned profiles and compatibility | SDK migration/regression preserving trust config | Licensed recipe/dataset executed by an independent user |
-
-This table retains acceptance requirements; it is not an execution-status
-claim for either owner. Paid/live/financial operations are unnecessary for
-these offline contract gates.
+[CMP-04 exact gates and time semantics](CMP04-CONSUMER.md) are separately qualified. Arbitrary producer upgrades need new schema/profile/digest/native/expected gates and independent domain predicates.

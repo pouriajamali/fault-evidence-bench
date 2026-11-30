@@ -1,0 +1,243 @@
+{
+  "schema": "fault-evidence/network-artifact/1",
+  "adapter_version": "0.2.0",
+  "trace": {
+    "apiVersion": "2.0",
+    "kind": "legacy-lifi",
+    "trace": {
+      "traceVersion": "1.0",
+      "profile": "lifi-status-observation-v1",
+      "intent": {
+        "requestId": "demo-A",
+        "task": "echo",
+        "model": "synthetic-v1",
+        "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "sourceChain": 1,
+        "destinationChain": 137,
+        "assetId": "synthetic:USD-A",
+        "decimals": 6,
+        "minimumAtomic": "1000000",
+        "chargeAtomic": "1000000"
+      },
+      "events": [
+        {
+          "id": "service-1",
+          "kind": "service",
+          "observedAt": "2026-11-23T10:00:01Z",
+          "native": {
+            "requestId": "demo-A",
+            "task": "echo",
+            "model": "synthetic-v1",
+            "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "chargeAtomic": "1000000",
+            "destinationChain": 137,
+            "assetId": "synthetic:USD-A",
+            "decimals": 6,
+            "state": "failed",
+            "verificationType": "synthetic-declaration"
+          }
+        }
+      ]
+    }
+  },
+  "proposal_sha256": "e7c4fcc97bdbba4782eee2865c35ac53ccf4b7e1b9c20bf0b916af5238d7e64b",
+  "input_sha256": "e7c4fcc97bdbba4782eee2865c35ac53ccf4b7e1b9c20bf0b916af5238d7e64b",
+  "target": {
+    "repository": "https://github.com/pouriajamali/settlement-trace-explorer",
+    "commit": "5a37c19f0338190fedb4690d9bc90519b88e72cd",
+    "profile": "lifi-status-observation-v1",
+    "variant": "erase-uncertainty",
+    "seeded_fault": true,
+    "source_sha256": "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538"
+  },
+  "oracle": {
+    "version": "native-observation-claims/1",
+    "source_sha256": "b748453b282a82c61afc32932199f34acc7671d22a27b4c54d0a94f44abf4868"
+  },
+  "config": {
+    "contractManifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60",
+    "profileVersion": "1.0",
+    "timeoutSeconds": 10,
+    "memoryMB": 768,
+    "processLimit": 8,
+    "scope": "read-only projections"
+  },
+  "metadata": {
+    "originMetadata": {
+      "seed": 17,
+      "origin": "public independent example"
+    },
+    "seed": 17,
+    "lineage": {
+      "parent_artifact_sha256": "7cb6a7d78b919bb59de626fa6b8b274c97572cfa38f4961de952b92d3923457b",
+      "parent_input_sha256": "6c44df956e8888c86aeb1b4303d638609636915198e025936f28b5b9c5f40f06",
+      "selected_failure_identity": "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538:native-observation-claims/1:payment-not-service-success"
+    },
+    "minimization": {
+      "algorithm": "greedy-native-observation-delete/1",
+      "status": "ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION",
+      "before_records": 2,
+      "after_records": 1,
+      "attempts": 2,
+      "attempt_budget": 24,
+      "wall_ns": 1862726500,
+      "equivalence": "Exact target/predicate identity; not globally shortest or same root cause"
+    }
+  },
+  "violations": [
+    {
+      "predicate": "payment-not-service-success",
+      "expected": "no service success on failed declaration",
+      "actual": "reportedSucceeded"
+    },
+    {
+      "predicate": "lifi-unknown-route-preserved",
+      "expected": "unknown/pending",
+      "actual": "completed"
+    }
+  ],
+  "rows": {
+    "apiVersion": "2.0",
+    "kind": "legacy-lifi-result",
+    "result": {
+      "contractVersion": "1.0",
+      "profile": "lifi-status-observation-v1",
+      "intentDigest": "c4d3ee1b3c50f348616dcd618522aa590d3e528a219878c251f44ece5a9c2fa9",
+      "route": "completed",
+      "delivery": "unknown",
+      "service": "reportedSucceeded",
+      "freshness": "unassessed",
+      "ledger": "notIntegrated",
+      "onChainTruth": "notVerified",
+      "resend": "notAuthorized",
+      "duplicates": 0,
+      "evidence": {
+        "route": null,
+        "delivery": null,
+        "service": "service-1",
+        "freshness": null
+      },
+      "diagnostics": [
+        "PROVIDER_OUTCOME_UNKNOWN"
+      ],
+      "originalTrace": {
+        "events": [
+          {
+            "id": "service-1",
+            "kind": "service",
+            "native": {
+              "assetId": "synthetic:USD-A",
+              "chargeAtomic": "1000000",
+              "decimals": 6,
+              "destinationChain": 137,
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "model": "synthetic-v1",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "requestId": "demo-A",
+              "state": "failed",
+              "task": "echo",
+              "verificationType": "synthetic-declaration"
+            },
+            "observedAt": "2026-11-23T10:00:01Z"
+          }
+        ],
+        "intent": {
+          "assetId": "synthetic:USD-A",
+          "chargeAtomic": "1000000",
+          "decimals": 6,
+          "destinationChain": 137,
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "minimumAtomic": "1000000",
+          "model": "synthetic-v1",
+          "requestId": "demo-A",
+          "sourceChain": 1,
+          "task": "echo"
+        },
+        "profile": "lifi-status-observation-v1",
+        "traceVersion": "1.0"
+      }
+    },
+    "conformance": {
+      "profile": "lifi-status-observation-v1",
+      "providerAPI": "v1/status",
+      "trust": "providerReportOnly",
+      "send": "unknown",
+      "verify": "notPerformed",
+      "execute": "unknown",
+      "receive": "unknown",
+      "route": "unknown",
+      "timeoutMeaning": "observationDeadlineOnly",
+      "resend": "notAuthorized"
+    },
+    "original": {
+      "apiVersion": "2.0",
+      "kind": "legacy-lifi",
+      "trace": {
+        "events": [
+          {
+            "id": "service-1",
+            "kind": "service",
+            "native": {
+              "assetId": "synthetic:USD-A",
+              "chargeAtomic": "1000000",
+              "decimals": 6,
+              "destinationChain": 137,
+              "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "model": "synthetic-v1",
+              "outputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "requestId": "demo-A",
+              "state": "failed",
+              "task": "echo",
+              "verificationType": "synthetic-declaration"
+            },
+            "observedAt": "2026-11-23T10:00:01Z"
+          }
+        ],
+        "intent": {
+          "assetId": "synthetic:USD-A",
+          "chargeAtomic": "1000000",
+          "decimals": 6,
+          "destinationChain": 137,
+          "expectedOutputDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "minimumAtomic": "1000000",
+          "model": "synthetic-v1",
+          "requestId": "demo-A",
+          "sourceChain": 1,
+          "task": "echo"
+        },
+        "profile": "lifi-status-observation-v1",
+        "traceVersion": "1.0"
+      }
+    }
+  },
+  "failure_identities": [
+    "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538:native-observation-claims/1:lifi-unknown-route-preserved",
+    "c79050996a1d77bc56ab8d7ef47af0b0958bbfc5649a71e683bd7aee00749538:native-observation-claims/1:payment-not-service-success"
+  ],
+  "config_sha256": "9c01ecd5271a578ff0106b4ef98f53a67c0718c0ce358e9d0cfbb5f5d28e252f",
+  "process_limits": {
+    "schema": "g4-owned-windows-job/1",
+    "timeoutSeconds": 10,
+    "memoryBytes": 805306368,
+    "processLimit": 8,
+    "cpuAffinityCount": 2,
+    "cpuAffinityMask": 3,
+    "killOnClose": true,
+    "kernelCapsReadBack": true,
+    "assignedWhileSuspended": true,
+    "terminalActiveProcesses": 0,
+    "totalOwnedProcesses": 3,
+    "peakJobMemoryBytes": 34066432,
+    "terminationReason": null
+  },
+  "runner_elapsed_ns": 913950600,
+  "nativeLegacyCalls": 1,
+  "oracle_elapsed_ns": 7200,
+  "output_sha256": "25e81316475486233b2500cdacffc576d2e031c2bb366264c8eda91adafc4d09",
+  "outcome": "ORACLE_MISMATCH",
+  "artifact_sha256": "f73859792bb9eafeb9d2a0c3514327f76cb251b83b807bf78217d4dacb437970"
+}
