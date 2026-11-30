@@ -1,0 +1,266 @@
+{
+  "schema": "fault-evidence-package-reproduction/1",
+  "version": "0.2.0",
+  "status": "PASS_LOCAL_SAME_HOST",
+  "author": "Pouria Jamali",
+  "maintainer": "https://github.com/pouriajamali",
+  "sourceCommit": "dc416eb8fcfc053b187d96194c2b6d9887333bd7",
+  "sourceTree": "bad846fd0fb035c0024e1f6ae5255ce6aa435319",
+  "archiveSha256": "4262049915e02def0b268678057934a7256b8c74ae99e9aeccaaaf7975c1e864",
+  "sourceManifestSha256": "1684b0f6655374f69897d3e188044b7efa0f96e096268c2892e6a500858328d5",
+  "verifiedSourceMembers": 89,
+  "sourceBytesUnchangedAfterTesting": true,
+  "archiveHasGit": false,
+  "environment": {
+    "os": "Windows-11-10.0.26100-SP0",
+    "python": "3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]",
+    "dotnetRuntime": "10.0.15",
+    "operator": "same source owner; no external reviewer"
+  },
+  "commands": [
+    "python -B tools/verify.py --out <new-tests.json>",
+    "python -B tools/accept_all.py --out <new-consumers>",
+    "python -B tools/verify_experiment.py <extracted-experiment> --out <new-replay.json>"
+  ],
+  "tests": {
+    "schema": "g4-local-verification/1",
+    "passed": true,
+    "tests": 44,
+    "returncode": 0,
+    "processLimits": {
+      "schema": "g4-owned-windows-job/1",
+      "timeoutSeconds": 240,
+      "memoryBytes": 1610612736,
+      "processLimit": 16,
+      "cpuAffinityCount": 2,
+      "cpuAffinityMask": 3,
+      "killOnClose": true,
+      "kernelCapsReadBack": true,
+      "assignedWhileSuspended": true,
+      "terminalActiveProcesses": 0,
+      "totalOwnedProcesses": 534,
+      "peakJobMemoryBytes": 105078784,
+      "terminationReason": null
+    }
+  },
+  "consumers": {
+    "schema": "g4-complement-acceptance/1",
+    "status": "PASS",
+    "network": {
+      "cases": 21,
+      "readOnlyAdmits": 3,
+      "holds": 13,
+      "preflightRejects": 5
+    },
+    "CMP04": {
+      "cases": 5,
+      "positiveActualBookRuns": 1,
+      "negativePreReplayBlocks": 4
+    },
+    "CMP04ProducerReproduction": {
+      "nativeExecution": "NOT_RUN",
+      "outputSha256": "10df290d21b01cfff814d02a274879b835bb573ff998778a28c829cc3b7bf773",
+      "schema": "timeleak.reproduction/v1",
+      "scope": "Observed same-environment deterministic synthetic result; no universal hardware bit-identity promise.",
+      "status": "MATCH"
+    },
+    "scope": "Consumer-owned actual code paths; TimeLeak OLS and G4 book/native-observation payloads remain distinct. No external effects."
+  },
+  "replay": {
+    "schema": "g4-experiment-replay/1",
+    "passed": true,
+    "arms": {
+      "fixed": {
+        "checked": 96,
+        "consistent": 96,
+        "failures": 65,
+        "replayedFailures": 65
+      },
+      "random": {
+        "checked": 96,
+        "consistent": 96,
+        "failures": 66,
+        "replayedFailures": 66
+      },
+      "rule": {
+        "checked": 96,
+        "consistent": 96,
+        "failures": 72,
+        "replayedFailures": 72
+      },
+      "model": {
+        "checked": 96,
+        "consistent": 96,
+        "failures": 72,
+        "replayedFailures": 72
+      }
+    },
+    "wall_seconds": 177.95952420006506,
+    "scope": "Same operator, two bounded replay workers on this host; not external reproduction. Replay costs are outside search opportunities."
+  },
+  "cli": [
+    {
+      "arguments": [
+        "demo"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "expectedStatus": null,
+      "actualStatus": null,
+      "terminalActiveProcesses": 0
+    },
+    {
+      "arguments": [
+        "consume-network",
+        "examples/rpc-current.json"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "expectedStatus": "ADMIT_READ_ONLY_EVIDENCE",
+      "actualStatus": "ADMIT_READ_ONLY_EVIDENCE",
+      "terminalActiveProcesses": 0
+    },
+    {
+      "arguments": [
+        "consume-network",
+        "examples/rpc-same-height-change.json"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "expectedStatus": "HOLD",
+      "actualStatus": "HOLD",
+      "terminalActiveProcesses": 0
+    },
+    {
+      "arguments": [
+        "network",
+        "examples/rpc-same-height-change.json",
+        "--variant",
+        "erase-uncertainty",
+        "--out",
+        "{EXTRACTED_SOURCE}\\local-results\\cli\\rpc.json"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "expectedStatus": null,
+      "actualStatus": null,
+      "terminalActiveProcesses": 0
+    },
+    {
+      "arguments": [
+        "replay",
+        "{EXTRACTED_SOURCE}\\local-results\\cli\\rpc.json"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "expectedStatus": "REPRODUCED",
+      "actualStatus": "REPRODUCED",
+      "terminalActiveProcesses": 0
+    },
+    {
+      "arguments": [
+        "minimize",
+        "{EXTRACTED_SOURCE}\\local-results\\cli\\rpc.json",
+        "--predicate",
+        "rpc-reorg-preserved",
+        "--out",
+        "{EXTRACTED_SOURCE}\\local-results\\cli\\rpc-min.json"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "expectedStatus": null,
+      "actualStatus": null,
+      "terminalActiveProcesses": 0
+    },
+    {
+      "arguments": [
+        "bind-cmp04",
+        "evidence/P3-minimized.json",
+        "--out",
+        "{EXTRACTED_SOURCE}\\local-results\\cli\\bound.json"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "expectedStatus": "BOUND_NOT_REPLAYED",
+      "actualStatus": "BOUND_NOT_REPLAYED",
+      "terminalActiveProcesses": 0
+    },
+    {
+      "arguments": [
+        "replay",
+        "{EXTRACTED_SOURCE}\\local-results\\cli\\bound.json",
+        "--cmp04-run",
+        "tests/fixtures/cmp04/valid"
+      ],
+      "expectedExit": 0,
+      "actualExit": 0,
+      "expectedStatus": "REPRODUCED",
+      "actualStatus": "REPRODUCED",
+      "terminalActiveProcesses": 0
+    },
+    {
+      "arguments": [
+        "replay",
+        "{EXTRACTED_SOURCE}\\local-results\\cli\\bound.json",
+        "--cmp04-run",
+        "tests/fixtures/cmp04/wrong-cutoff"
+      ],
+      "expectedExit": 1,
+      "actualExit": 1,
+      "expectedStatus": "BLOCKED",
+      "actualStatus": "BLOCKED",
+      "terminalActiveProcesses": 0
+    }
+  ],
+  "resourceProofs": {
+    "replay": {
+      "schema": "g4-owned-windows-job/1",
+      "timeoutSeconds": 240,
+      "memoryBytes": 1610612736,
+      "processLimit": 16,
+      "cpuAffinityCount": 2,
+      "cpuAffinityMask": 3,
+      "killOnClose": true,
+      "kernelCapsReadBack": true,
+      "assignedWhileSuspended": true,
+      "terminalActiveProcesses": 0,
+      "totalOwnedProcesses": 940,
+      "peakJobMemoryBytes": 141148160,
+      "terminationReason": null
+    },
+    "consumers": {
+      "schema": "g4-owned-windows-job/1",
+      "timeoutSeconds": 180,
+      "memoryBytes": 1610612736,
+      "processLimit": 16,
+      "cpuAffinityCount": 2,
+      "cpuAffinityMask": 3,
+      "killOnClose": true,
+      "kernelCapsReadBack": true,
+      "assignedWhileSuspended": true,
+      "terminalActiveProcesses": 0,
+      "totalOwnedProcesses": 48,
+      "peakJobMemoryBytes": 69382144,
+      "terminationReason": null
+    }
+  },
+  "publicationPlan": {
+    "branch": "fault-evidence-v0.2.0",
+    "actionsDisabledVerified": true,
+    "activeHooks": 0,
+    "activeWorkflowFilesInSource": 0,
+    "CIExecuted": 0,
+    "dispatches": 0,
+    "PRs": 0,
+    "tags": 0,
+    "hostedReleases": 0,
+    "preservedMain": "64f1108ec167171e2bedae4c2ec92a81baf6f659",
+    "note": "Safe version branch preserves newer main's separate exploratory book-replay-ai-eval example; that independently added example is outside this qualified source package."
+  },
+  "limits": [
+    "Same owner/host, not external independent reproduction",
+    "Partial bounded oracles and seeded mechanisms, zero novel upstream bugs",
+    "No production-security, novel root-cause or AI superiority claim",
+    "Model/engine/runtime not bundled"
+  ]
+}
