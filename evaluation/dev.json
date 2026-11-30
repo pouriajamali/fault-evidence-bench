@@ -1,0 +1,13 @@
+{
+  "provenanceGroup": "format-only",
+  "acceptedExamples": [
+    "0",
+    "11"
+  ],
+  "rejectedExamples": [
+    "python code",
+    "12"
+  ],
+  "modelCalls": 0,
+  "purpose": "Static parser/grammar validation, no model tuning or holdout scoring"
+}

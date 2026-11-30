@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Pouria Jamali
+# SPDX-License-Identifier: MIT
 """Bounded deletion minimization preserving one exact target/predicate identity."""
 import json
 from pathlib import Path
@@ -11,6 +13,8 @@ MAX_ATTEMPTS = 256
 
 def minimize(record, predicate, max_attempts=MAX_ATTEMPTS):
     validate_record(record)
+    if record.get("schema") == "fault-evidence/network-artifact/1":
+        return minimize_network(record, predicate, max_attempts)
     if record["outcome"] != "ORACLE_MISMATCH":
         raise ValueError("only a replayable oracle mismatch can be minimized")
     selected = [i for i in record["failure_identities"] if i.endswith(":" + predicate)]
@@ -85,3 +89,44 @@ def catalog_directory(directory):
             continue
         records.append(json.loads(path.read_text(encoding="utf-8")))
     return catalog(records)
+
+
+def minimize_network(record, predicate, max_attempts):
+    from copy import deepcopy
+    from .network import make_network_record
+    if record["outcome"] != "ORACLE_MISMATCH" or type(max_attempts) is not int or not 1 <= max_attempts <= MAX_ATTEMPTS:
+        raise ValueError("replayable failure and bounded attempt count required")
+    selected = [i for i in record["failure_identities"] if i.endswith(":" + predicate)]
+    if len(selected) != 1 or not replay_record(record)["replayable_failure"]:
+        raise ValueError("selected network predicate did not reproduce")
+    identity = selected[0]
+    trace = deepcopy(record["trace"])
+    def rows(t):
+        return t["trace"]["events"] if t.get("kind") == "legacy-lifi" else t["observations"]
+    attempts, status = 0, "BUDGET_EXHAUSTED"
+    before = len(rows(trace)); started = time.perf_counter_ns()
+    while attempts < max_attempts:
+        changed = False
+        for index in range(len(rows(trace))):
+            if len(rows(trace)) == 1: continue
+            if attempts >= max_attempts: break
+            candidate = deepcopy(trace); del rows(candidate)[index]
+            attempts += 1
+            trial = make_network_record(candidate, record["target"]["variant"])
+            if identity in trial["failure_identities"]:
+                trace, changed = candidate, True
+                break
+        else:
+            status = "ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION"; break
+        if not changed and attempts < max_attempts:
+            status = "ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION"; break
+    metadata = {"lineage": {"parent_artifact_sha256": record["artifact_sha256"],
+                            "parent_input_sha256": record["input_sha256"], "selected_failure_identity": identity},
+                "minimization": {"algorithm": "greedy-native-observation-delete/1", "status": status,
+                                 "before_records": before, "after_records": len(rows(trace)),
+                                 "attempts": attempts, "attempt_budget": max_attempts,
+                                 "wall_ns": time.perf_counter_ns() - started,
+                                 "equivalence": "Exact target/predicate identity; not globally shortest or same root cause"}}
+    child = make_network_record(trace, record["target"]["variant"], metadata)
+    if identity not in child["failure_identities"]: raise ValueError("network minimized predicate lost")
+    return child

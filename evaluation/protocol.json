@@ -1,0 +1,63 @@
+{
+  "schema": "g4-scenario-selection-protocol/2",
+  "version": "0.2.0",
+  "model": "SmolLM2-135M-Instruct-Q4_K_M",
+  "modelSha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+  "engine": "llama.cpp b12777 CPU",
+  "engineExeSha256": "230a8b5485173530444e770ff6a0ce2d8f11e664c9e3e52a702390c5566fa3dd",
+  "arms": [
+    "fixed",
+    "random",
+    "rule",
+    "model"
+  ],
+  "seeds": [
+    17,
+    43,
+    101
+  ],
+  "candidatesPerSeed": 8,
+  "variantsPerCandidate": 4,
+  "realProducerCallsPerCandidate": 1,
+  "limits": {
+    "threads": 2,
+    "context": 1024,
+    "temperature": 0,
+    "maxGeneratedTokens": 8,
+    "wholeJobSeconds": 240,
+    "jobMemoryMB": 1536,
+    "jobProcesses": 16,
+    "targetTimeoutSeconds": 10,
+    "targetJobMemoryMB": 768,
+    "targetProcesses": 8
+  },
+  "contractManifestSha256": "fdeae275b2dbeecbad7f2215335ebadc06f2ff571a5d4c8c474a6be4e91c3f60",
+  "bindings": {
+    "dev.json": "0044cd567d8a1a365e664a5c7e110fbf7f9c696993dfbafea8b0793d742dc009",
+    "holdout.json": "2113f8502c6471aaf647212b8119c5a3368095448e6d9574bf460409bd376cdc",
+    "prompt.txt": "ba116bb9d9ec94524954b070a5693e6753471219de27d3c0571fd43d44b78a13",
+    "selection.gbnf": "3a26cc15bfd7f54c20daa92d70accd817777a35eb4d171b83a7bdcebdb83d9bb",
+    "train.json": "450f52b42dc0e7abd60dd341cd05f1589cd3f7c49fba4d1b0bf3dcb5b9ee65cf"
+  },
+  "frozenCode": {
+    "faultbench/network.py": "0c7ced028f004caf16bf847e50858fee64276ec5504061c4f5ef28e3a2858285",
+    "faultbench/native_oracle.py": "b748453b282a82c61afc32932199f34acc7671d22a27b4c54d0a94f44abf4868",
+    "faultbench/process_limits.py": "4a16134424282fd5bedb4667f5cdc89e9361de71a268efad72ad8487342592b5",
+    "faultbench/g2_assets.py": "860ef0e2eb30e8900d8152237c22ed10987ea98d3497553f1a174444db00170b",
+    "tools/g2_worker.py": "21f9b5fd37d860478ac1a9532477115183bd9b76482633b4f68299a4727a0cec",
+    "tools/ai_experiment.py": "feb5807c024f0c9c439e2023395608388009d4ea05af82c8592f8c1980475d90"
+  },
+  "comparison": "Equal candidate and post-projection variant-check opportunities; actual generation, producer, oracle, logging and replay validation times are separate. Model overhead is not declared equal/free.",
+  "cost": {
+    "paidInferenceAllowed": false,
+    "externalInferenceFee": 0,
+    "electricity": "notMeasured"
+  },
+  "split": "Train is old book-recovery provenance; dev format-only. All RPC/CCTP/LI.FI mechanism/provenance groups are held out from examples. No weight training, tuning on holdout, target feedback to model or retries for improved labels.",
+  "claimLimits": [
+    "Closed public scenario-selection pilot on three artificial projection mutations, not novel upstream bug generation.",
+    "Self-authored/public holdout, not independent or secret. Predicate identities are not root causes or statistically independent bugs.",
+    "False positives use the correct original producer as an explicit negative-control denominator. The model selects scenarios, not failure truth or authorization.",
+    "This preregistration v2 extends the earlier book-only protocol with a smaller, explicit network-search budget before inference."
+  ]
+}

@@ -67,10 +67,10 @@ class RecoveryOracleTests(unittest.TestCase):
         self.assertEqual(["rejection-state-mutation"], [f["predicate"] for f in judge(trace, rows)])
 
     def test_timeout_or_crash_is_never_bug(self):
-        with patch("faultbench.target.subprocess.run", side_effect=subprocess.TimeoutExpired("runner", 2)):
+        with patch("faultbench.target.run_bounded", side_effect=subprocess.TimeoutExpired("runner", 2)):
             with self.assertRaises(HarnessError):
                 execute(["D"])
-        with patch("faultbench.target.subprocess.run", return_value=subprocess.CompletedProcess([], 1, b"", b"bad")):
+        with patch("faultbench.target.run_bounded", return_value={"returncode": 1, "stdout": b"", "stderr": b"bad"}):
             with self.assertRaises(HarnessError):
                 execute(["D"])
 

@@ -1,0 +1,28 @@
+{
+  "schema": "g4-g2-native-pin/1",
+  "sourceCommit": "5a37c19f0338190fedb4690d9bc90519b88e72cd",
+  "sourceTree": "f3fa63643db74372780c0b67c16a2995654a9a39",
+  "sourceArchiveSha256": "b50ad67b7b4dce80e4003a9829b617381261159fabb7c463872a18742f473776",
+  "files": [
+    {
+      "path": "TraceCli.dll",
+      "sha256": "ae7a398f79a59d476f8b1707fbe8f2555396cec9873cfe54ee584b7f317dae7b",
+      "bytes": 10752
+    },
+    {
+      "path": "SettlementTrace.dll",
+      "sha256": "025effe321800cbdcf0c2d502ed440f7531419d86bd6f9746b01e18dd5bea6a2",
+      "bytes": 42496
+    },
+    {
+      "path": "TraceCli.runtimeconfig.json",
+      "sha256": "c230a317a54dd960bcbeb5f347f52e18dc665a26f7efda2159fced9a5ac7e097",
+      "bytes": 342
+    },
+    {
+      "path": "TraceCli.deps.json",
+      "sha256": "fd517d0ed08e1964f3e643e194f29192d227ab10c170cd3f801db49ea4b5a2a6",
+      "bytes": 867
+    }
+  ]
+}

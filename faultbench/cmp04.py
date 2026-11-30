@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Pouria Jamali
+# SPDX-License-Identifier: MIT
 """Consume the pinned TimeLeak CMP-04 recipe before G4 replay.
 
 The producer's OLS fixture is an evaluation-evidence precondition. It is not

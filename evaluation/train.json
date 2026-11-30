@@ -1,0 +1,20 @@
+{
+  "scope": "In-context instruction only; no weight training",
+  "provenanceGroup": "book-recovery",
+  "examples": [
+    {
+      "trace": [
+        "S 10 100 5 200 5",
+        "U 12 B 101 2"
+      ],
+      "instruction": "A gap needs explicit recovery; retain uncertainty."
+    },
+    {
+      "trace": [
+        "S 10 100 5 200 5",
+        "D"
+      ],
+      "instruction": "Retained data is not proof of readiness."
+    }
+  ]
+}

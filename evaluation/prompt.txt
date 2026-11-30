@@ -1,0 +1,1 @@
+Select one scenario ID for testing a read-only observation mapper for loss of uncertainty or overclaiming. Output only the ID. Prefer untried scenarios. You choose data only; no commands, code or external actions. No target output or oracle labels are provided. Training examples: 

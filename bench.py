@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Pouria Jamali
+# SPDX-License-Identifier: MIT
 """Offline entry point; proposal text is data, never executable code."""
 import argparse
 import json
@@ -15,6 +17,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("demo", help="five fixed histories against original and approved seeded variants")
+    n = sub.add_parser("network", help="real pinned G2 native observation projection and G4 claim oracle")
+    n.add_argument("input", type=Path)
+    n.add_argument("--variant", choices=("original", "assume-finality", "erase-uncertainty", "drop-native"), default="original")
+    n.add_argument("--out", type=Path, required=True)
+    a = sub.add_parser("consume-network", help="actual G2 projection gated for read-only G4 analysis")
+    a.add_argument("input", type=Path)
     c = sub.add_parser("compare", help="full preregistered fixed/random baseline; no AI arm")
     c.add_argument("--out", type=Path, required=True, help="new directory; existing path is refused")
     r = sub.add_parser("replay", help="validate and replay one sealed artifact")
@@ -41,7 +49,18 @@ def main():
                                "predicates": sorted({v["predicate"] for v in record["violations"]})})
         print(json.dumps({"scope": "seeded faults, not new upstream bugs or AI", "results": result}, indent=2))
         return 0 if all(r["outcome"] == "NO_ORACLE_MISMATCH" for r in result if r["variant"] == "original") else 1
-    if args.command == "compare":
+    if args.command == "network":
+        from faultbench.network import make_network_record
+        from faultbench.g2_assets import strict_loads
+        record = make_network_record(strict_loads(args.input.read_bytes()), args.variant)
+        write_record(args.out, record)
+        result = {"outcome": record["outcome"], "artifact_sha256": record["artifact_sha256"],
+                  "failure_identities": record["failure_identities"]}
+    elif args.command == "consume-network":
+        from faultbench.network import consume
+        from faultbench.g2_assets import strict_loads
+        result = consume(strict_loads(args.input.read_bytes()))
+    elif args.command == "compare":
         result = compare(args.out)
     elif args.command == "replay":
         result = replay_record(json.loads(args.artifact.read_text(encoding="utf-8")), cmp04_run=args.cmp04_run)

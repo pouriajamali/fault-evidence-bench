@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Pouria Jamali
+# SPDX-License-Identifier: MIT
 """Run only a digest-pinned source file and exact approved mutation templates."""
 import hashlib
 from pathlib import Path
@@ -7,6 +9,7 @@ import tempfile
 import time
 
 from .oracle import HarnessError, parse_trace
+from .process_limits import ProcessLimitError, run_bounded
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE_COMMIT = "7909d6ddf46e5631a0a6c586c47ab994d7b57132"
@@ -51,19 +54,21 @@ def execute(trace, variant="original", scratch=None):
         path.write_bytes(source)
         start = time.perf_counter_ns()
         try:
-            process = subprocess.run([sys.executable, "-I", "-B", str(path)],
-                                     input=raw_input, capture_output=True, cwd=directory,
-                                     timeout=TIMEOUT_SECONDS, check=False)
-        except (subprocess.TimeoutExpired, OSError) as exc:
+            process = run_bounded([sys.executable, "-I", "-B", str(path)],
+                                  input_bytes=raw_input, cwd=directory, scratch=scratch / "jobs",
+                                  timeout=TIMEOUT_SECONDS, memory_mb=256, process_limit=2,
+                                  output_cap=MAX_STDOUT_BYTES)
+        except (subprocess.TimeoutExpired, OSError, ProcessLimitError) as exc:
             raise HarnessError(type(exc).__name__) from exc
         elapsed = time.perf_counter_ns() - start
-    if process.returncode != 0:
+    if process["returncode"] != 0:
         raise HarnessError("target subprocess failed")
-    if len(process.stdout) > MAX_STDOUT_BYTES or process.stderr:
+    if len(process["stdout"]) > MAX_STDOUT_BYTES or process["stderr"]:
         raise HarnessError("output cap exceeded or unexpected stderr")
     try:
-        rows = process.stdout.decode("ascii").splitlines()
+        rows = process["stdout"].decode("ascii").splitlines()
     except UnicodeDecodeError as exc:
         raise HarnessError("non-ASCII target output") from exc
     return {"rows": rows, "target_sha256": digest(source), "input_sha256": digest(raw_input),
-            "elapsed_ns": elapsed, "variant": variant, "timeout_seconds": TIMEOUT_SECONDS}
+            "elapsed_ns": elapsed, "variant": variant, "timeout_seconds": TIMEOUT_SECONDS,
+            "process_limits": process["proof"]}

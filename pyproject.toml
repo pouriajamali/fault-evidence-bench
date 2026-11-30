@@ -1,0 +1,13 @@
+[project]
+name = "fault-evidence-bench"
+version = "0.2.0"
+description = "Bounded replay, native observation claim checks and a measured local-model scenario-selection pilot"
+requires-python = ">=3.13"
+license = "MIT"
+readme = "README.md"
+authors = [{name = "Pouria Jamali"}]
+maintainers = [{name = "Pouria Jamali"}]
+
+[project.urls]
+Repository = "https://github.com/pouriajamali/fault-evidence-bench"
+Author = "https://github.com/pouriajamali"

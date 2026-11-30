@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Pouria Jamali
+# SPDX-License-Identifier: MIT
 """Versioned replay records. Digests detect drift, not authenticity or authorship."""
 import json
 from pathlib import Path
@@ -23,7 +25,7 @@ def oracle_digest():
 
 
 def identities(record):
-    return sorted({record["target"]["source_sha256"] + ":" + ORACLE_VERSION + ":" + f["predicate"]
+    return sorted({record["target"]["source_sha256"] + ":" + record["oracle"]["version"] + ":" + f["predicate"]
                    for f in record["violations"]})
 
 
@@ -49,6 +51,7 @@ def make_record(trace, variant="original", metadata=None):
         record["rows"] = execution["rows"]
         record["runner_elapsed_ns"] = execution["elapsed_ns"]
         record["input_sha256"] = execution["input_sha256"]
+        record["process_limits"] = execution.get("process_limits")
         start = time.perf_counter_ns()
         record["violations"] = judge(trace, execution["rows"])
         record["oracle_elapsed_ns"] = time.perf_counter_ns() - start
@@ -70,8 +73,11 @@ def write_record(path, record):
 
 
 def validate_record(record):
+    if record.get("schema") == "fault-evidence/network-artifact/1":
+        from .network import validate_network_record
+        return validate_network_record(record)
     try:
-        if record["schema"] != SCHEMA or record["adapter_version"] != VERSION:
+        if record["schema"] != SCHEMA or record["adapter_version"] not in ("0.1.0", VERSION):
             raise ValueError("unsupported artifact schema")
         body = {k: v for k, v in record.items() if k != "artifact_sha256"}
         if digest(canonical(body)) != record["artifact_sha256"]:
@@ -98,6 +104,12 @@ def replay_record(record, cmp04_run=None):
     if "cmp04" in record or cmp04_run is not None:
         from .cmp04 import require_match
         evaluation = require_match(record, cmp04_run)
+    if record["schema"] == "fault-evidence/network-artifact/1":
+        from .network import replay_network
+        result = replay_network(record)
+        if evaluation is not None:
+            result["cmp04"] = evaluation
+        return result
     if record["outcome"] not in ("ORACLE_MISMATCH", "NO_ORACLE_MISMATCH"):
         return {"status": "NOT_A_REPLAYABLE_RESULT", "replayable_failure": False,
                 "artifact_sha256": record["artifact_sha256"]}
