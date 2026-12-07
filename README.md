@@ -1,108 +1,132 @@
 # Fault Evidence Bench
 
-Measure replayable recovery failures on one pinned, synthetic stateful runner using an independent bounded oracle.
+Replay, deduplicate and minimize bounded synthetic failures using a separately implemented predicate oracle.
 
-The public MIT Python runner from [book-replay-lab](https://github.com/pouriajamali/book-replay-lab/tree/7909d6ddf46e5631a0a6c586c47ab994d7b57132) is pinned by commit and SHA-256. Five handwritten control histories check a separate recovery-epoch oracle. Three controlled seeded faults have explicit witnesses; correct behaviours pass. No AI advantage, production security or new upstream bug is claimed.
+**Author/Maintainer: [Pouria Jamali](https://github.com/pouriajamali)** · [MIT license](LICENSE) · [source attribution](THIRD_PARTY_NOTICES.md)
 
-The first failure family is recovery gating after gaps, disconnects and regressing snapshots. Fixed/random methods and any later AI arm must use the same oracle, seeds, execution opportunities and explicit generation costs. A negative AI result is valid. Unknown costs are not declared equal.
+## Get the delivered 0.2.0 package
 
-This repository contains public synthetic material only. It does not require an account, wallet, service, paid model or market data. Full phase gates and runnable documentation will accompany implementation.
+[**Download the 0.2.0 source ZIP**](https://raw.githubusercontent.com/pouriajamali/fault-evidence-bench/d66002018dac4aa2b4d2c0ff07f9e48e6ba7d9ba/releases/0.2.0/fault-evidence-bench-0.2.0-source.zip) · [SHA256SUMS](https://github.com/pouriajamali/fault-evidence-bench/blob/d66002018dac4aa2b4d2c0ff07f9e48e6ba7d9ba/releases/0.2.0/SHA256SUMS) · [Source and full guide](https://github.com/pouriajamali/fault-evidence-bench/tree/d66002018dac4aa2b4d2c0ff07f9e48e6ba7d9ba) · [Package reproduction evidence](https://github.com/pouriajamali/fault-evidence-bench/blob/d66002018dac4aa2b4d2c0ff07f9e48e6ba7d9ba/releases/0.2.0/REPRODUCTION.json)
 
-## Reproduce the exploratory AI comparison
+ZIP SHA-256: `4262049915e02def0b268678057934a7256b8c74ae99e9aeccaaaf7975c1e864`.
 
-The [Book Replay AI experiment](examples/book-replay-ai-eval/) contains the .NET
-11 coordinator, all 72 recorded AI inputs, the measured comparison and replayable
-witnesses used in the [public Book Recovery demo](https://pouriajamali.site/playground/book-recovery/).
-It is a bounded replay of a contextual Codex batch with matched target execution
-budgets. The repository’s formal AI evaluation gates remain as documented below.
+Version 0.2.0 includes the book runner, native CMP-01/03 observation adapters,
+CMP-04 replay admission, Windows Job limits and the measured local-model
+experiment, including its negative result. It is published on
+`fault-evidence-v0.2.0`; the links above pin its exact delivery commit.
+This `main` checkout retains the earlier 0.1.0 book harness and its separate
+exploratory example. Download the package for the full 0.2.0 functionality.
+This README update does not replace versioned code, pins, artifacts or demos.
 
-## Run the qualified checks
+| Starting point | Prerequisites and scope |
+| --- | --- |
+| This main checkout: book replay below | Python 3.12+; standard library only; no .NET, model, wallet, credentials or network call |
+| Extracted 0.2.0 package | Qualified on Windows x64 with CPython 3.13.1; book replay needs no model; full native checks additionally require the .NET 10 runtime (10.0.15 was tested) |
+| Existing exploratory AI example | Separate pinned evaluator and .NET SDK 11.0.100; follow its own guide below |
 
-From a full source checkout with Python 3.12 or later installed:
+## Quickstart: reproduce one planted book failure
+
+From the project root of this checkout, or the extracted 0.2.0 ZIP:
 
 ```sh
-python -B -m unittest discover -s tests -v
-python -B bench.py demo
+python -B bench.py replay evidence/P3-minimized.json
 ```
 
-There are no Python package dependencies. The checks include all 32 original
-upstream fixture scenarios / 74 literal output states, five correct controls,
-three explicit seeded-fault witnesses, malformed-output/timeout handling and
-digest/domain checks. The observed local run used Python 3.13.1 on Windows;
-this is not an endorsement of that old patch for deployment.
+Expected output contains these exact fields; elapsed time varies:
 
-Run a complete fixed/random baseline and replay its sealed results:
+```json
+{
+  "status": "REPRODUCED",
+  "replayable_failure": true,
+  "artifact_sha256": "f44b82da09dfd72175c1e584b024dc7a5e8809e8e9edb4b7a16c4ffacc3e1a91"
+}
+```
+
+The existing [two-record witness](evidence/P3-minimized.json) is:
+
+```text
+S 10 100 5 200 5
+U 12 B 101 2
+```
+
+After a snapshot at sequence 10, update 12 creates a gap. The independent
+`recovery-fold/1` oracle expects readiness `false`; the deliberately modified
+`gap-keeps-ready` runner reports `true`. This violates `readiness-mismatch`.
+Replay first checks the artifact, input, source, configuration and oracle
+identities, then executes the pinned variant and compares its rows, predicates
+and outcome with the saved witness. `REPRODUCED` shows that this exact bounded
+predicate failure recurs. It does not prove a new upstream bug, identical root
+cause across other failures, general book correctness or an AI advantage.
+
+The original runner is pinned to public MIT
+[book-replay-lab commit 7909d6d](https://github.com/pouriajamali/book-replay-lab/tree/7909d6ddf46e5631a0a6c586c47ab994d7b57132).
+The mutation is an explicit synthetic fault. The main harness covers only its
+registered grammar of at most 32 records and separates malformed proposals,
+timeouts and harness errors from predicate failures.
+
+For the five known controls and the main checkout's regression suite:
+
+```sh
+python -B bench.py demo
+python -B -m unittest discover -s tests -v
+```
+
+All five `original` controls must report `NO_ORACLE_MISMATCH`. Planted variants
+may report `ORACLE_MISMATCH`; the demo exits successfully when original controls
+agree with the oracle. The suite checks the upstream 32 scenarios / 74 literal
+states, independent recovery controls, replay identities and minimization.
+Temporary files stay under the checkout's `.build/`.
+
+For the extracted 0.2.0 package's full, Windows-only integration suite, follow
+[its guide](https://github.com/pouriajamali/fault-evidence-bench/blob/d66002018dac4aa2b4d2c0ff07f9e48e6ba7d9ba/README.md):
+`python -B tools/verify.py --out local-results/tests.json`.
+Choose a new output path. Do not run this 0.2.0-only command in the older main checkout.
+
+## Existing exploratory Book Recovery example
+
+The [Book Replay AI example](examples/book-replay-ai-eval/) retains the .NET 11
+coordinator, 72 recorded contextual Codex inputs, comparison and replayable
+witnesses for the existing
+[Book Recovery web demo](https://pouriajamali.site/playground/book-recovery/).
+Its [recorded outputs](examples/book-replay-ai-eval/observed/comparison.json)
+are available in this checkout. Its guide lists the exact pinned evaluator and
+runtime requirements.
+
+The web demo is optional; the local replay above does not depend on it. Its
+availability could not be verified in this update (the check returned HTTP 403).
+This contextual Codex batch is separate from the frozen, identified local-model
+experiment in 0.2.0. It does not establish equal inference cost or AI superiority.
+
+## More book replay and minimization
+
+The original fixed/random baseline remains runnable from this checkout:
 
 ```sh
 python -B bench.py compare --out local-results/first-run
 python -B bench.py verify-run local-results/first-run
-python -B bench.py replay local-results/first-run/fixed-17-00-gap-keeps-ready.json
-```
-
-Choose a new output directory. Each arm receives 24 candidate traces for each
-of seeds 17, 43 and 101. Each candidate runs against the original and three
-seeded variants: 288 target executions per arm, followed by separate replay
-validation. The fixed corpus intentionally repeats five known controls.
-Generation, target, oracle and artifact-write durations are recorded separately;
-actual wall time varies by machine. This command has **no AI arm**. No model
-cost, public-vulnerability count or statistical superiority is inferred.
-
-Review [the frozen experiment contract](docs/EXPERIMENT.json),
-[the oracle](faultbench/oracle.py), [controlled adapter](faultbench/target.py)
-and [source attribution](THIRD_PARTY_NOTICES.md). [Artifact fields and boundaries](docs/ARTIFACTS.md)
-explain source/config drift, replay and the difference between digests and trust.
-
-The oracle covers at most 32 records of a deliberately narrow grammar:
-`D`, `S <sequence> 100 5 200 5`, or positive bid updates
-`U <sequence> B <price 90..110> <quantity 1..9>`, sequence 1..1000.
-It checks recovery reason, readiness and accepted sequence, plus a relational
-check that rejection retains visible levels. It does not implement a second
-price book or establish correctness outside this grammar. Crashes, timeouts,
-framing errors and invalid proposals are separate harness outcomes, not bugs.
-
-## Development gates
-
-P0 baseline/experiment definition, P1 bounded corpus/oracle and P2 replay
-artifacts/fixed-random baseline are verified within their stated scope.
-P2 source [`7cb52e3`](https://github.com/pouriajamali/fault-evidence-bench/commit/7cb52e3c531b68174ddd09720b50a63764f0a685)
-passed [Windows/Linux CI](https://github.com/pouriajamali/fault-evidence-bench/actions/runs/45191646776).
-[Recorded results](evidence/P2-results.json) include code digests and the checksum
-of [all 576 raw artifacts and replay evidence](evidence/p2-baseline.zip).
-Each arm had 72 original-target controls with zero oracle mismatches;
-87 fixed-arm and 90 random-arm seeded failures all replayed. These counts are
-artificial-fault observations, not distinct bugs or evidence of AI superiority.
-P3 minimization and
-owner-controlled CMP-01/03/04 integration, P4 cost-controlled AI evaluation,
-P5 execution hardening and P6 independent reproduction remain subsequent
-gates. A public source commit is not a tested release or independent use.
-
-Temporary worker files stay under `.build/` in the checkout. The adapter runs
-only the pinned source and three exact built-in mutations in fresh isolated
-Python subprocesses. It does not execute proposal text. Process time/input/output
-limits are not an OS security sandbox, memory quota or network firewall.
-
-## Minimize the same failure
-
-```sh
 python -B bench.py minimize local-results/first-run/fixed-17-00-gap-keeps-ready.json --predicate readiness-mismatch --out local-results/minimized.json
 python -B bench.py replay local-results/minimized.json
-python -B bench.py catalog local-results/first-run
 ```
 
-The minimizer retains the exact target digest and selected oracle predicate,
-records the parent artifact/input digests and bounds deletion attempts at 256.
-`ONE_MINIMAL_UNDER_SINGLE_RECORD_DELETION` means no one-record deletion preserves
-that predicate within the qualified domain. It is not a globally shortest input
-or proof of identical root cause. Budget exhaustion is reported explicitly.
-[A recorded 3-to-2-record witness](evidence/P3-minimized.json) replays against
-the same seeded variant; the parent is in the P2 raw evidence archive.
+Use a new comparison directory and output file. Each arm gets 24 candidates per
+seed for seeds 17, 43 and 101, with the original and three seeded variants:
+288 executions per arm. Replay validation is a separate cost. This command has
+no AI arm. Generation, target, oracle and write times remain separate.
 
-The minimizer/deduplication core is tested. **The full P3 phase is blocked on
-owner-controlled complement consumption**, especially the unpublished CMP-04
-evaluation-manifest version/fixtures. [Read the exact boundaries and retained
-phase gates](docs/COMPLEMENT-READINESS.md). P4/P5/P6 remain subsequent work;
-this source preview is not described as a completed AI benchmark or release.
+Minimization retains exact target/predicate identity and parent/input lineage,
+with at most 256 deletion attempts. One-record-deletion minimality is not a
+globally shortest input or proof of the same root cause. Repeated observations
+and multiple predicates are not distinct real-world bugs.
 
-[Full P0–P6 status and remaining qualification gates](docs/ROADMAP.md).
-Developed with AI assistance; the separate oracle is not an external audit or
-a measured experimental AI arm.
+[Historical P2 results](evidence/P2-results.json),
+[raw baseline evidence](evidence/p2-baseline.zip),
+[the book experiment contract](docs/EXPERIMENT.json) and
+[the main harness artifact boundary](docs/ARTIFACTS.md) describe the earlier
+book-only scope. Historical CI is dated evidence, not a run for this update.
+For current delivery and complement status use the
+[0.2.0 P0–P6 matrix](https://github.com/pouriajamali/fault-evidence-bench/blob/d66002018dac4aa2b4d2c0ff07f9e48e6ba7d9ba/docs/ROADMAP.md)
+and [consumer guide](https://github.com/pouriajamali/fault-evidence-bench/blob/d66002018dac4aa2b4d2c0ff07f9e48e6ba7d9ba/docs/COMPLEMENT-READINESS.md).
+
+Oracles are independent bounded implementations, not an external audit.
+Development used AI assistance. Neither version establishes general production
+security; independent external adoption and production use remain unobserved.
