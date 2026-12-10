@@ -1,8 +1,16 @@
 # Fault Evidence Bench
 
-Replay, deduplicate and minimize bounded synthetic failures using a separately implemented predicate oracle.
+**Turn a planted fault into replayable evidence.**
+
+An event stream can look healthy after a missing update. Fault Evidence Bench checks a runner against a separately implemented, bounded predicate oracle and saves the exact evidence needed to reproduce a mismatch. Pin the target, replay the failure, then minimize the input while preserving the selected predicate.
 
 **Author/Maintainer: [Pouria Jamali](https://github.com/pouriajamali)** · [MIT license](LICENSE) · [source attribution](THIRD_PARTY_NOTICES.md)
+
+[**Run the saved witness**](#quickstart-reproduce-one-planted-book-failure) · [**Get 0.2.0**](#get-the-delivered-020-package) · [**Versioned documentation**](https://github.com/pouriajamali/fault-evidence-bench/blob/fault-evidence-v0.2.0/README.md)
+
+![Snapshot 10 then update 12 creates a gap: the independent oracle expects readiness false, while the deliberately faulty variant reports true. The saved readiness-mismatch predicate replays as REPRODUCED.](assets/replay-witness.svg)
+
+*The diagram uses the existing synthetic witness below; it is not a newly discovered upstream bug. Original project illustration by Pouria Jamali, MIT.*
 
 ## Get the delivered 0.2.0 package
 
@@ -41,6 +49,9 @@ Expected output contains these exact fields; elapsed time varies:
   "artifact_sha256": "f44b82da09dfd72175c1e584b024dc7a5e8809e8e9edb4b7a16c4ffacc3e1a91"
 }
 ```
+
+The replay command exits with code `0` when the saved result is reproduced.
+A mismatched replay exits `1`; invalid or altered artifact input exits `2`.
 
 The existing [two-record witness](evidence/P3-minimized.json) is:
 
@@ -130,3 +141,29 @@ and [consumer guide](https://github.com/pouriajamali/fault-evidence-bench/blob/d
 Oracles are independent bounded implementations, not an external audit.
 Development used AI assistance. Neither version establishes general production
 security; independent external adoption and production use remain unobserved.
+
+## Report a bug or contribute
+
+Use [GitHub Issues](https://github.com/pouriajamali/fault-evidence-bench/issues)
+for non-sensitive bugs and questions. Include the checkout commit or package
+version, Python/OS, exact command, expected and actual result, and a minimal
+synthetic trace. Remove credentials, private datasets and account details.
+A planted mismatch that replays as documented is expected behavior; distinguish
+harness faults from target predicates when reporting unexpected results.
+
+For a contribution, describe the proposed change and affected predicate in an
+issue, preserve source pins, licenses and existing evidence, and run the relevant
+local tests. Follow the versioned target-admission guide for any target change.
+Do not trigger GitHub Actions, dispatch/rerun workflows or open a PR as a
+validation shortcut. No response-time or acceptance guarantee is offered.
+
+## Security reporting and support scope
+
+**No private security-reporting channel is currently published or verified for
+this repository.** GitHub private vulnerability reporting was disabled when
+checked on 10 December 2026. Do not put exploit details, secrets or sensitive
+reports in public Issues. A private channel must be established by the maintainer
+before sensitive details can be submitted; no private email or response SLA is
+claimed here. This is a research harness for trusted, pinned code and synthetic
+inputs. The documented version profiles are the qualified scope, not a promise
+of production security or a supported-version/security-update schedule.
