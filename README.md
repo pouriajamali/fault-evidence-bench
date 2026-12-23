@@ -1,5 +1,7 @@
 # Fault Evidence Bench
 
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 **Turn a planted fault into replayable evidence.**
 
 An event stream can look healthy after a missing update. Fault Evidence Bench checks a runner against a separately implemented, bounded predicate oracle and saves the exact evidence needed to reproduce a mismatch. Pin the target, replay the failure, then minimize the input while preserving the selected predicate.
@@ -159,11 +161,8 @@ validation shortcut. No response-time or acceptance guarantee is offered.
 
 ## Security reporting and support scope
 
-**No private security-reporting channel is currently published or verified for
-this repository.** GitHub private vulnerability reporting was disabled when
-checked on 10 December 2026. Do not put exploit details, secrets or sensitive
-reports in public Issues. A private channel must be established by the maintainer
-before sensitive details can be submitted; no private email or response SLA is
-claimed here. This is a research harness for trusted, pinned code and synthetic
+Use the [private reporting instructions](SECURITY.md) for security issues. This is a research harness for trusted, pinned code and synthetic
 inputs. The documented version profiles are the qualified scope, not a promise
 of production security or a supported-version/security-update schedule.
+
+GitHub Actions is disabled. Workflow links describe earlier runs or configuration. Use the local checks above for this revision.
