@@ -1,0 +1,13 @@
+{
+  "before": 6,
+  "after": 3,
+  "route": "spread-a",
+  "channel": "alpha",
+  "cause": {
+    "kind": "drop",
+    "injection_id": "fault-11",
+    "sequence": 11
+  },
+  "predicate": "gap-must-clear-readiness/1",
+  "status": "REPRODUCED"
+}

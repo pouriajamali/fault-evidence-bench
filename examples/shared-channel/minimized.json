@@ -1,0 +1,136 @@
+{
+  "schema": "fault-evidence/shared-channel/1",
+  "version": "0.3.0",
+  "code": {
+    "faultbench/channels.py": "1e863535789e56a0e0ee7e48c65d30c955c236d222007181f56629b07fed4eec",
+    "faultbench/channel_worker.py": "2536224355138adaea5a41a86b4d606f202bd8c5fada35280a473bafeea9f59a"
+  },
+  "config": {
+    "timeout": 5,
+    "maxEvents": 64,
+    "target": "synthetic-gap-keeps-ready/1"
+  },
+  "trace": {
+    "seed": 17,
+    "routes": [
+      {
+        "id": "spread-a",
+        "channel": "alpha"
+      },
+      {
+        "id": "spread-b",
+        "channel": "alpha"
+      },
+      {
+        "id": "isolated",
+        "channel": "beta"
+      }
+    ],
+    "events": [
+      {
+        "id": "snapshot",
+        "channel": "alpha",
+        "kind": "snapshot",
+        "seq": 10
+      },
+      {
+        "id": "fault-11",
+        "channel": "alpha",
+        "kind": "drop",
+        "seq": 11
+      },
+      {
+        "id": "gap",
+        "channel": "alpha",
+        "kind": "update",
+        "seq": 12
+      }
+    ]
+  },
+  "inputSha256": "8cb3ff660d53e06e56db28bc463f32ad5ee5c09a951a98d4d26949f1fe6e3048",
+  "rows": [
+    {
+      "route": "spread-a",
+      "channel": "alpha",
+      "event": "snapshot",
+      "gap": false,
+      "ready": true,
+      "cause": null
+    },
+    {
+      "route": "spread-b",
+      "channel": "alpha",
+      "event": "snapshot",
+      "gap": false,
+      "ready": true,
+      "cause": null
+    },
+    {
+      "route": "spread-a",
+      "channel": "alpha",
+      "event": "gap",
+      "gap": true,
+      "ready": true,
+      "cause": {
+        "kind": "drop",
+        "injection_id": "fault-11",
+        "sequence": 11
+      }
+    },
+    {
+      "route": "spread-b",
+      "channel": "alpha",
+      "event": "gap",
+      "gap": true,
+      "ready": true,
+      "cause": {
+        "kind": "drop",
+        "injection_id": "fault-11",
+        "sequence": 11
+      }
+    }
+  ],
+  "outputSha256": "a60674776e2bd525e5af443ddce4269abf271bb88d21f46c4959c8d9dd82035b",
+  "witnesses": [
+    {
+      "route": "spread-a",
+      "channel": "alpha",
+      "event": "gap",
+      "predicate": "gap-must-clear-readiness/1",
+      "cause": {
+        "kind": "drop",
+        "injection_id": "fault-11",
+        "sequence": 11
+      }
+    },
+    {
+      "route": "spread-b",
+      "channel": "alpha",
+      "event": "gap",
+      "predicate": "gap-must-clear-readiness/1",
+      "cause": {
+        "kind": "drop",
+        "injection_id": "fault-11",
+        "sequence": 11
+      }
+    }
+  ],
+  "sha256": "b9a9fcbdf5b98a8df41c86e687a650d17deb4542f5873dd69a8949c006124888",
+  "lineage": {
+    "parentSha256": "2b97ffa209f023863a7091f624bd19077546de32277ab47f03587cd693dd07ba",
+    "selectedWitness": {
+      "route": "spread-a",
+      "channel": "alpha",
+      "event": "gap",
+      "predicate": "gap-must-clear-readiness/1",
+      "cause": {
+        "kind": "drop",
+        "injection_id": "fault-11",
+        "sequence": 11
+      }
+    },
+    "attempts": 10,
+    "budget": 64,
+    "status": "ONE_MINIMAL_UNDER_SINGLE_EVENT_DELETION"
+  }
+}

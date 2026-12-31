@@ -1,0 +1,55 @@
+{
+  "seed": 17,
+  "routes": [
+    {
+      "id": "spread-a",
+      "channel": "alpha"
+    },
+    {
+      "id": "spread-b",
+      "channel": "alpha"
+    },
+    {
+      "id": "isolated",
+      "channel": "beta"
+    }
+  ],
+  "events": [
+    {
+      "id": "noise-1",
+      "channel": "beta",
+      "kind": "snapshot",
+      "seq": 1
+    },
+    {
+      "id": "snapshot",
+      "channel": "alpha",
+      "kind": "snapshot",
+      "seq": 10
+    },
+    {
+      "id": "noise-2",
+      "channel": "beta",
+      "kind": "update",
+      "seq": 2
+    },
+    {
+      "id": "fault-11",
+      "channel": "alpha",
+      "kind": "drop",
+      "seq": 11
+    },
+    {
+      "id": "gap",
+      "channel": "alpha",
+      "kind": "update",
+      "seq": 12
+    },
+    {
+      "id": "noise-3",
+      "channel": "gamma",
+      "kind": "snapshot",
+      "seq": 1
+    }
+  ]
+}

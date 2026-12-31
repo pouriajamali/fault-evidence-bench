@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "before": 6,
+  "after": 3,
+  "lineage": {
+    "parentSha256": "2b97ffa209f023863a7091f624bd19077546de32277ab47f03587cd693dd07ba",
+    "selectedWitness": {
+      "route": "spread-a",
+      "channel": "alpha",
+      "event": "gap",
+      "predicate": "gap-must-clear-readiness/1",
+      "cause": {
+        "kind": "drop",
+        "injection_id": "fault-11",
+        "sequence": 11
+      }
+    },
+    "attempts": 10,
+    "budget": 64,
+    "status": "ONE_MINIMAL_UNDER_SINGLE_EVENT_DELETION"
+  },
+  "replay": {
+    "status": "REPRODUCED",
+    "witness": {
+      "route": "spread-a",
+      "channel": "alpha",
+      "event": "gap",
+      "predicate": "gap-must-clear-readiness/1",
+      "cause": {
+        "kind": "drop",
+        "injection_id": "fault-11",
+        "sequence": 11
+      }
+    },
+    "inputSha256": "8cb3ff660d53e06e56db28bc463f32ad5ee5c09a951a98d4d26949f1fe6e3048",
+    "outputSha256": "a60674776e2bd525e5af443ddce4269abf271bb88d21f46c4959c8d9dd82035b"
+  }
+}

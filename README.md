@@ -8,13 +8,45 @@ An event stream can look healthy after a missing update. Fault Evidence Bench ch
 
 **Author/Maintainer: [Pouria Jamali](https://github.com/pouriajamali)** · [MIT license](LICENSE) · [source attribution](THIRD_PARTY_NOTICES.md)
 
-[**Run the saved witness**](#quickstart-reproduce-one-planted-book-failure) · [**Get 0.2.0**](#get-the-delivered-020-package) · [**Versioned documentation**](https://github.com/pouriajamali/fault-evidence-bench/blob/fault-evidence-v0.2.0/README.md)
+[**Run the saved witness**](#quickstart-reproduce-one-planted-book-failure) · [**Get 0.3.0**](https://github.com/pouriajamali/fault-evidence-bench/releases/tag/v0.3.0) · [**Versioned documentation**](https://github.com/pouriajamali/fault-evidence-bench/blob/fault-evidence-v0.2.0/README.md)
 
 ![Snapshot 10 then update 12 creates a gap: the independent oracle expects readiness false, while the deliberately faulty variant reports true. The saved readiness-mismatch predicate replays as REPRODUCED.](assets/replay-witness.svg)
 
 *The diagram uses the existing synthetic witness below; it is not a newly discovered upstream bug. Original project illustration by Pouria Jamali, MIT.*
 
-## Get the delivered 0.2.0 package
+## Shared-channel evidence: 0.3.0
+
+A missing update on one channel can affect several routes. The new offline lane
+minimizes an event history while preserving the exact selected route, channel,
+recorded injection cause and predicate, then replays the resulting witness in a
+fresh target process. A failure on another route or channel, or caused by a
+different recorded injection, does not satisfy that selection.
+
+![Two routes share alpha; minimization removes unrelated events and retains snapshot10, dropped11, update12 and the selected route/channel/cause.](assets/shared-channel.svg)
+
+[Download 0.3.0 source](https://github.com/pouriajamali/fault-evidence-bench/releases/tag/v0.3.0)
+· [Upgrade and contract](docs/SHARED-CHANNEL.md)
+
+```sh
+python -B channel_bench.py examples/shared-channel/trace.json --out local-results/shared-channel
+```
+
+Use a new output directory. Expected: `PASS`, `before=6`, `after=3`,
+`replay.status=REPRODUCED`, route `spread-a`, channel `alpha`, cause
+`drop / fault-11 / sequence11`. Exit0 means the selected witness reproduced.
+The output directory contains machine-readable parent, minimized and result JSON.
+A [fixed minimized record](examples/shared-channel/minimized.json) and
+[recorded result](examples/shared-channel/result.json) are included for inspection.
+Requires Python 3.12+ only; no service, network, model or dataset installation.
+
+This is a synthetic, explicitly recorded injection cause, not an inference of a
+real-world root cause or a claim of globally shortest input. This lane is added
+to the latest default-branch book harness. The unchanged full 0.2.0 native profile
+remains on its separate version branch below;0.3.0 does not silently replace or
+merge that profile. Legacy `bench.py` and its artifact/adapter versions remain
+available unchanged.
+
+## Earlier full 0.2.0 package
 
 [**Download the 0.2.0 source ZIP**](https://raw.githubusercontent.com/pouriajamali/fault-evidence-bench/d66002018dac4aa2b4d2c0ff07f9e48e6ba7d9ba/releases/0.2.0/fault-evidence-bench-0.2.0-source.zip) · [SHA256SUMS](https://github.com/pouriajamali/fault-evidence-bench/blob/d66002018dac4aa2b4d2c0ff07f9e48e6ba7d9ba/releases/0.2.0/SHA256SUMS) · [Source and full guide](https://github.com/pouriajamali/fault-evidence-bench/tree/d66002018dac4aa2b4d2c0ff07f9e48e6ba7d9ba) · [Package reproduction evidence](https://github.com/pouriajamali/fault-evidence-bench/blob/d66002018dac4aa2b4d2c0ff07f9e48e6ba7d9ba/releases/0.2.0/REPRODUCTION.json)
 

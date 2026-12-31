@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+<title id="title">A sequence gap must clear readiness</title>
+<desc id="desc">Snapshot 10 followed by update 12 creates a gap. The independent oracle expects ready false. The deliberately faulty gap-keeps-ready variant reports ready true. The saved 6 events to 3 events predicate is reproducible.</desc>
+<rect width="1200" height="600" rx="24" fill="#101e32"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="48" y="58" fill="#84e4c3" font-size="20" font-weight="700" letter-spacing="2">FAULT EVIDENCE BENCH</text>
+<text x="48" y="112" fill="#f4f7fa" font-size="38" font-weight="700">Keep the route. Keep the cause.</text>
+<text x="48" y="150" fill="#b8c9dd" font-size="24">alpha feeds spread-a + spread-b; beta is isolated.</text>
+<rect x="48" y="184" width="450" height="94" rx="14" fill="#20354f"/>
+<text x="70" y="220" fill="#b8c9dd" font-size="21">1 / SNAPSHOT</text><text x="70" y="257" fill="#f4f7fa" font-size="28" font-weight="700">Snapshot 10 + drop 11</text>
+<path d="M 524 231 H 650 M 635 216 L 650 231 L 635 246" fill="none" stroke="#84e4c3" stroke-width="4"/>
+<rect x="678" y="184" width="474" height="94" rx="14" fill="#20354f"/>
+<text x="700" y="220" fill="#b8c9dd" font-size="21">2 / UPDATE</text><text x="700" y="257" fill="#f4f7fa" font-size="28" font-weight="700">Update 12 on alpha</text>
+<rect x="48" y="310" width="528" height="130" rx="14" fill="#153c3b" stroke="#84e4c3" stroke-width="2"/>
+<text x="72" y="352" fill="#b8f3e1" font-size="24" font-weight="700">SELECTED ROUTE / CHANNEL</text><text x="72" y="405" fill="#ffffff" font-size="38" font-weight="700">spread-a / alpha</text>
+<rect x="600" y="310" width="552" height="130" rx="14" fill="#49352d" stroke="#ffb480" stroke-width="2"/>
+<text x="624" y="352" fill="#ffd2b4" font-size="24" font-weight="700">RECORDED INJECTION</text><text x="624" y="405" fill="#ffffff" font-size="38" font-weight="700">drop / fault-11</text>
+<text x="48" y="494" fill="#f4f7fa" font-size="28" font-weight="700">6 events to 3 events</text>
+<text x="700" y="494" fill="#84e4c3" font-size="25" font-weight="700">Replay: REPRODUCED</text>
+<path d="M48 526 H1152" stroke="#3b4d65"/>
+<text x="48" y="563" fill="#b8c9dd" font-size="19">Same predicate, route, channel and recorded cause</text>
+<text x="875" y="563" fill="#b8c9dd" font-size="18">Pouria Jamali / MIT</text>
+</g></svg>
